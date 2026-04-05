@@ -83,13 +83,14 @@ Plans:
   3. The bracket displays visually as an interactive tree (SVG or canvas) that is readable on both desktop and mobile
   4. After a tournament completes, the system records each participant's placement, and a records view shows any user's tournament history and placements
   5. Streak-based seeding uses win/loss history from previous tournaments, with a sensible fallback when a player has no history
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md -- Backend data layer: Flyway migrations (V8-V11), JPA entities (BracketMatch, TournamentRecord), enums, repositories, DTOs, MapStruct mappers
+- [ ] 04-02-PLAN.md -- Backend business logic: seeding strategies (Strategy Pattern), bracket generation algorithm, match progression, record generation, REST controllers
+- [ ] 04-03-PLAN.md -- Frontend bracket UI: API client extensions, tournament form seeding/completion controls, BracketViewPage with custom SVG bracket tree, match detail panel
+- [ ] 04-04-PLAN.md -- Frontend records: RecordsPage with leaderboard, user records tab, PlacementBadge, sidebar navigation
 
 ### Phase 5: Additional Tournament Formats
 **Goal**: Admins can select from multiple tournament formats (Double Elimination, Consolation Bracket, Round Robin, King of the Hill, Stepladder) in addition to Single Elimination, each with appropriate visual display
@@ -119,5 +120,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 1. Foundation & Infrastructure | 0/3 | Planning complete | - |
 | 2. Entity Management & i18n | 0/5 | Gap closure planned | - |
 | 3. Tournaments & Participants | 0/3 | Gap closure planned | - |
-| 4. Brackets, Seeding & Records | 0/3 | Not started | - |
+| 4. Brackets, Seeding & Records | 0/4 | Planning complete | - |
 | 5. Additional Tournament Formats | 0/3 | Not started | - |
