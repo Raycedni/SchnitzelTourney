@@ -1,0 +1,51 @@
+services:
+  db:
+    image: mariadb:lts
+    container_name: schnitzeltourney-db
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: schnitzeltourney
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - schnitzeltourney
+
+  backend:
+    build: ./backend
+    container_name: schnitzeltourney-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/schnitzeltourney
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8080:8080"
+    networks:
+      - schnitzeltourney
+
+  frontend:
+    build: ./frontend
+    container_name: schnitzeltourney-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - schnitzeltourney
+
+volumes:
+  mariadb_data:
+
+networks:
+  schnitzeltourney:
+    driver: bridge
