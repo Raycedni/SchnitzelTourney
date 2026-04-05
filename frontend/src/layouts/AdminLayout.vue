@@ -39,6 +39,13 @@ function onLocaleChange(event: Event) {
           {{ $t('admin.nav.skills') }}
         </RouterLink>
         <RouterLink
+          to="/admin/tournaments"
+          class="block py-2 px-4 rounded hover:bg-gray-700 transition-colors"
+          active-class="bg-gray-700"
+        >
+          {{ $t('admin.nav.tournaments') }}
+        </RouterLink>
+        <RouterLink
           to="/admin/languages"
           class="block py-2 px-4 rounded hover:bg-gray-700 transition-colors"
           active-class="bg-gray-700"
