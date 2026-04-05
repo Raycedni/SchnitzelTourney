@@ -1,0 +1,206 @@
+# Requirements: SchnitzelTourney
+
+**Defined:** 2026-04-05
+**Core Value:** Users can quickly create tournaments, assign participants, generate brackets with smart seeding strategies, and track results
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Infrastructure
+
+- [x] **INFRA-01**: Docker Compose orchestrates all services (backend, frontend, MariaDB)
+- [x] **INFRA-02**: MariaDB runs as a dedicated Docker service with persistent volume
+- [x] **INFRA-03**: Backend service starts only after MariaDB is healthy (healthcheck)
+- [x] **INFRA-04**: Database schema managed via Flyway migrations
+- [ ] **INFRA-05**: Frontend served via Nginx container as SPA
+- [ ] **INFRA-06**: LAN access documentation with port forwarding instructions (access from phone/other devices)
+
+### Internationalization
+
+- [ ] **I18N-01**: Database-driven translation key system (not file-based)
+- [ ] **I18N-02**: German and English supported as default languages
+- [ ] **I18N-03**: Admin can create/edit/delete languages
+- [ ] **I18N-04**: Admin can create/edit/delete text constants per language
+- [ ] **I18N-05**: All UI labels load from translation key API
+- [ ] **I18N-06**: Language switching in the frontend without page reload
+
+### User Management
+
+- [ ] **USER-01**: Admin can create users with name and picture
+- [ ] **USER-02**: Admin can assign multiple nicknames to a user
+- [ ] **USER-03**: Admin can assign skill ratings to users (user-skill-proficiency)
+- [ ] **USER-04**: Admin can edit and delete users
+- [ ] **USER-05**: User list with search and image preview
+
+### Skill Management
+
+- [ ] **SKILL-01**: Admin can create skills with localized name, picture, and description
+- [ ] **SKILL-02**: Admin can edit and delete skills
+- [ ] **SKILL-03**: Skill names and descriptions follow i18n key system
+
+### Tournament Management
+
+- [ ] **TOURN-01**: Admin can create tournaments with name and picture
+- [ ] **TOURN-02**: Admin can assign skills used in a tournament
+- [ ] **TOURN-03**: Admin can load existing tournaments
+- [ ] **TOURN-04**: Admin can delete tournaments
+- [ ] **TOURN-05**: Tournament has status lifecycle (Draft -> Active -> Complete)
+
+### Participant Assignment
+
+- [ ] **PART-01**: Admin can assign users to a tournament via searchable dropdown with image preview
+- [ ] **PART-02**: Admin can create new users inline during assignment process
+- [ ] **PART-03**: Admin can remove participants from a tournament (before bracket generation)
+
+### Bracket Engine
+
+- [ ] **BRKT-01**: Single-elimination bracket generation from assigned participants
+- [ ] **BRKT-02**: Automatic BYE handling for non-power-of-2 participant counts (evenly distributed)
+- [ ] **BRKT-03**: Bracket data model uses match tree structure (next_match_id foreign key)
+- [ ] **BRKT-04**: Admin can create and delete brackets
+- [ ] **BRKT-05**: Admin can select match winner with automatic advancement to next round
+- [ ] **BRKT-06**: Visual bracket tree display (SVG/canvas, responsive)
+
+### Tournament Formats (OOP Strategy Pattern)
+
+- [ ] **FMT-01**: OOP Strategy Pattern interface for tournament formats (common interface for matchup generation, advancement, termination)
+- [ ] **FMT-02**: Double elimination format (Winners + Losers bracket, Grand Final with bracket reset option)
+- [ ] **FMT-03**: Consolation bracket format (losers from single elim play for 3rd place)
+- [ ] **FMT-04**: Round robin format (everyone plays everyone, rankings by points)
+- [ ] **FMT-05**: King of the Hill format (champion defends against sequential challengers)
+- [ ] **FMT-06**: Stepladder format (lowest seeds play first, winner climbs to face next seed)
+- [ ] **FMT-07**: Admin can select tournament format before bracket generation
+- [ ] **FMT-08**: Visual display adapts to each format type (bracket tree, standings table, etc.)
+
+### Seeding Strategies
+
+- [ ] **SEED-01**: OOP Strategy Pattern interface for seeding (participants in, seeded bracket out)
+- [ ] **SEED-02**: Random seeding strategy
+- [ ] **SEED-03**: Skill-based seeding strategy (uses user-skill proficiency ratings)
+- [ ] **SEED-04**: Streak-based seeding strategy (loss streaks get favorable matchups, win streaks get harder ones)
+- [ ] **SEED-05**: Admin can select which seeding strategy to use before bracket generation
+- [ ] **SEED-06**: Streak strategy has explicit fallback for cold-start (no history yet)
+
+### Records
+
+- [ ] **REC-01**: System records which users participated in which tournament
+- [ ] **REC-02**: System records final placement per user per tournament
+- [ ] **REC-03**: Records view showing user tournament history and placements
+
+### Authentication Scaffolding
+
+- [ ] **AUTH-01**: Login API endpoint exists but does not enforce access control
+- [ ] **AUTH-02**: Login UI page exists but can be bypassed
+- [ ] **AUTH-03**: Spring Security filter chain configured for future enforcement toggle
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Tournament Formats
+
+- **FMT-V2-01**: Swiss-system tournament format
+- **FMT-V2-02**: GSL Groups (Dual Tournament) format
+- **FMT-V2-03**: Page Playoff (4-team) format
+
+### Social Features
+
+- **SOC-01**: Public shareable bracket URL for spectators
+- **SOC-02**: Player profile pages with statistics
+
+### Advanced Analytics
+
+- **ANAL-01**: Win-rate tracking per user per skill
+- **ANAL-02**: Head-to-head statistics between users
+- **ANAL-03**: Tournament history dashboard with graphs
+
+### Full Authentication
+
+- **FAUTH-01**: Enforced login required for admin actions
+- **FAUTH-02**: Role-based access control (admin vs viewer)
+- **FAUTH-03**: OAuth provider support (Google, GitHub)
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Real-time WebSocket updates | Over-engineered for small group casual tournaments; polling/refresh sufficient |
+| Discord/Twitch integration | Esports platform feature, not relevant for casual in-person tournaments |
+| Embed/widget system | Distribution feature for SaaS platforms, not self-hosted tools |
+| Payment/registration system | Massive complexity, participants added directly by admin |
+| Print-to-PDF bracket export | Browser print (Ctrl+P) is sufficient |
+| Mobile native app | Responsive web covers mobile viewing needs |
+| Manual drag-and-drop seeding | OOP strategies replace manual seeding for v1 |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| INFRA-01 | Phase 1 | Complete |
+| INFRA-02 | Phase 1 | Complete |
+| INFRA-03 | Phase 1 | Complete |
+| INFRA-04 | Phase 1 | Complete |
+| INFRA-05 | Phase 1 | Pending |
+| INFRA-06 | Phase 1 | Pending |
+| I18N-01 | Phase 2 | Pending |
+| I18N-02 | Phase 2 | Pending |
+| I18N-03 | Phase 2 | Pending |
+| I18N-04 | Phase 2 | Pending |
+| I18N-05 | Phase 2 | Pending |
+| I18N-06 | Phase 2 | Pending |
+| USER-01 | Phase 2 | Pending |
+| USER-02 | Phase 2 | Pending |
+| USER-03 | Phase 2 | Pending |
+| USER-04 | Phase 2 | Pending |
+| USER-05 | Phase 2 | Pending |
+| SKILL-01 | Phase 2 | Pending |
+| SKILL-02 | Phase 2 | Pending |
+| SKILL-03 | Phase 2 | Pending |
+| TOURN-01 | Phase 3 | Pending |
+| TOURN-02 | Phase 3 | Pending |
+| TOURN-03 | Phase 3 | Pending |
+| TOURN-04 | Phase 3 | Pending |
+| TOURN-05 | Phase 3 | Pending |
+| PART-01 | Phase 3 | Pending |
+| PART-02 | Phase 3 | Pending |
+| PART-03 | Phase 3 | Pending |
+| BRKT-01 | Phase 4 | Pending |
+| BRKT-02 | Phase 4 | Pending |
+| BRKT-03 | Phase 4 | Pending |
+| BRKT-04 | Phase 4 | Pending |
+| BRKT-05 | Phase 4 | Pending |
+| BRKT-06 | Phase 4 | Pending |
+| SEED-01 | Phase 4 | Pending |
+| SEED-02 | Phase 4 | Pending |
+| SEED-03 | Phase 4 | Pending |
+| SEED-04 | Phase 4 | Pending |
+| SEED-05 | Phase 4 | Pending |
+| SEED-06 | Phase 4 | Pending |
+| REC-01 | Phase 4 | Pending |
+| REC-02 | Phase 4 | Pending |
+| REC-03 | Phase 4 | Pending |
+| AUTH-01 | Phase 2 | Pending |
+| AUTH-02 | Phase 2 | Pending |
+| AUTH-03 | Phase 2 | Pending |
+| FMT-01 | Phase 5 | Pending |
+| FMT-02 | Phase 5 | Pending |
+| FMT-03 | Phase 5 | Pending |
+| FMT-04 | Phase 5 | Pending |
+| FMT-05 | Phase 5 | Pending |
+| FMT-06 | Phase 5 | Pending |
+| FMT-07 | Phase 5 | Pending |
+| FMT-08 | Phase 5 | Pending |
+
+**Coverage:**
+- v1 requirements: 53 total
+- Mapped to phases: 53
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-04-05*
+*Last updated: 2026-04-05 after adding tournament format requirements*
