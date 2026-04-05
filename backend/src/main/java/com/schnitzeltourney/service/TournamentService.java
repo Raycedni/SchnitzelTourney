@@ -7,6 +7,7 @@ import com.schnitzeltourney.entity.Tournament;
 import com.schnitzeltourney.entity.TournamentStatus;
 import com.schnitzeltourney.mapper.TournamentMapper;
 import com.schnitzeltourney.mapper.TournamentParticipantMapper;
+import com.schnitzeltourney.repository.BracketMatchRepository;
 import com.schnitzeltourney.repository.SkillRepository;
 import com.schnitzeltourney.repository.TournamentRepository;
 import com.schnitzeltourney.storage.FileStorageService;
@@ -29,6 +30,7 @@ public class TournamentService {
     private final TournamentParticipantMapper participantMapper;
     private final SkillRepository skillRepository;
     private final FileStorageService fileStorageService;
+    private final BracketMatchRepository bracketMatchRepository;
 
     public List<TournamentResponse> findAll(String search) {
         List<Tournament> tournaments;
@@ -133,7 +135,10 @@ public class TournamentService {
                 break;
             case ACTIVE:
                 if (newStatus == TournamentStatus.DRAFT) {
-                    // TODO Phase 4: check bracket existence before allowing Active->Draft revert
+                    if (bracketMatchRepository.countByTournamentId(id) > 0) {
+                        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                                "Delete the bracket before reverting to Draft");
+                    }
                 } else if (newStatus != TournamentStatus.COMPLETE) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                             "Invalid status transition from " + currentStatus + " to " + newStatus);
