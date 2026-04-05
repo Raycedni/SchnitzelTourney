@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-04-05T21:24:46.858Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-04-05T21:31:00.790Z"
 last_activity: 2026-04-05
 progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 12
-  completed_plans: 12
+  completed_plans: 13
   percent: 0
 ---
 
@@ -63,6 +63,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 03 P01 | 6min | 2 tasks | 22 files |
 | Phase 03 P02 | 3min | 2 tasks | 5 files |
 | Phase 04 P01 | 3min | 2 tasks | 22 files |
+| Phase 04 P02 | 4min | 2 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -89,6 +90,8 @@ Recent decisions affecting current work:
 - [Phase 03]: Move participant implemented as remove+re-add for simplicity
 - [Phase 04]: JPQL constructor expression for LeaderboardEntry avoids N+1 and returns pre-aggregated results
 - [Phase 04]: Seeding strategy and completion mode stored as VARCHAR enum strings with defaults for backward compatibility
+- [Phase 04]: Top-down save order for bracket matches to satisfy FK constraints
+- [Phase 04]: Placement calculation by elimination round; cold-start streak falls back to avg skill rating
 
 ### Pending Todos
 
@@ -101,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-05T21:24:46.838Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-04-05T21:31:00.770Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
