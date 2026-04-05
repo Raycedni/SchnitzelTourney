@@ -12,4 +12,6 @@ public interface UserSkillProficiencyRepository extends JpaRepository<UserSkillP
     List<UserSkillProficiency> findBySkillId(Long skillId);
 
     Optional<UserSkillProficiency> findByUserIdAndSkillId(Long userId, Long skillId);
+
+    List<UserSkillProficiency> findByUserIdInAndSkillIdIn(List<Long> userIds, List<Long> skillIds);
 }
