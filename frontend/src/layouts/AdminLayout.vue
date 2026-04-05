@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { useLocaleStore } from '@/stores/locale'
 import { useI18n } from 'vue-i18n'
 
 const localeStore = useLocaleStore()
 const { t } = useI18n()
+
+onMounted(() => {
+  localeStore.loadAvailableLocales()
+})
 
 function onLocaleChange(event: Event) {
   const target = event.target as HTMLSelectElement
