@@ -7,6 +7,8 @@ import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
 import FileUpload, { type FileUploadSelectEvent } from 'primevue/fileupload'
 import { getUser, createUser, updateUser } from '@/api/users'
+import { getUserRecords, type TournamentRecordResponse } from '@/api/records'
+import UserRecordsList from '@/components/records/UserRecordsList.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -22,6 +24,7 @@ const newNickname = ref('')
 const selectedFile = ref<File | null>(null)
 const currentPictureUrl = ref<string | null>(null)
 const saving = ref(false)
+const userRecords = ref<TournamentRecordResponse[]>([])
 
 function addNickname() {
   const trimmed = newNickname.value.trim()
@@ -73,6 +76,11 @@ onMounted(async () => {
       name.value = user.name
       nicknames.value = [...user.nicknames]
       currentPictureUrl.value = user.pictureUrl
+      try {
+        userRecords.value = await getUserRecords(userId.value)
+      } catch {
+        // Records may not exist yet — non-blocking
+      }
     } catch (e) {
       toast.add({ severity: 'error', summary: t('common.error'), detail: String(e), life: 3000 })
     }
@@ -141,6 +149,11 @@ onMounted(async () => {
     <div class="flex gap-2">
       <Button :label="$t('common.save')" :loading="saving" @click="onSave" />
       <Button :label="$t('common.cancel')" severity="secondary" text @click="router.push('/admin/users')" />
+    </div>
+
+    <div v-if="isEdit" class="mt-6 border-t pt-4">
+      <h2 class="text-xl font-bold mb-3">{{ $t('admin.users.records') }}</h2>
+      <UserRecordsList :records="userRecords" />
     </div>
   </div>
 </template>
