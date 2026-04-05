@@ -71,7 +71,7 @@ Plans:
 Plans:
 - [x] 03-01-PLAN.md -- Backend data layer: Flyway migrations (schema + i18n keys), JPA entities, repositories, DTOs, MapStruct mappers, services, REST controllers for tournaments and participants
 - [x] 03-02-PLAN.md -- Frontend tournament pages: API client, routes, sidebar nav, TournamentsPage list, TournamentFormPage with participant management (search, inline creation, duplicate handling, status controls)
-- [ ] 03-03-PLAN.md -- Gap closure: V7 Flyway patch for 3 missing i18n keys (skillCount, participantCount, createAndAssign)
+- [x] 03-03-PLAN.md -- Gap closure: V7 Flyway patch for 3 missing i18n keys (skillCount, participantCount, createAndAssign)
 
 ### Phase 4: Brackets, Seeding & Records
 **Goal**: Admins can generate seeded brackets, run matches to completion with visual feedback, and view historical tournament records per player
