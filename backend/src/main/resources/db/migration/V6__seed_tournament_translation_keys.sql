@@ -19,7 +19,7 @@ INSERT INTO text_constant (`key`, `value`, language_id) VALUES
 ('admin.tournaments.picture', 'Picture', @en_id),
 ('admin.tournaments.picture', 'Bild', @de_id),
 ('admin.tournaments.skills', 'Skills', @en_id),
-('admin.tournaments.skills', 'Faehigkeiten', @de_id),
+('admin.tournaments.skills', 'Fähigkeiten', @de_id),
 ('admin.tournaments.status', 'Status', @en_id),
 ('admin.tournaments.status', 'Status', @de_id),
 ('admin.tournaments.participants', 'Participants', @en_id),
@@ -57,4 +57,4 @@ INSERT INTO text_constant (`key`, `value`, language_id) VALUES
 ('admin.tournaments.nameRequired', 'Tournament name is required. Please enter a name before saving.', @en_id),
 ('admin.tournaments.nameRequired', 'Turniername ist erforderlich. Bitte geben Sie einen Namen ein.', @de_id),
 ('admin.tournaments.invalidTransition', 'This status change is not allowed. Check the tournament''s current status and try a valid transition.', @en_id),
-('admin.tournaments.invalidTransition', 'Diese Statusaenderung ist nicht erlaubt. Pruefen Sie den aktuellen Status und versuchen Sie einen gueltigen Uebergang.', @de_id);
+('admin.tournaments.invalidTransition', 'Diese Statusaenderung ist nicht erlaubt. Pruefen Sie den aktuellen Status und versuchen Sie einen gueltigen Übergang.', @de_id);

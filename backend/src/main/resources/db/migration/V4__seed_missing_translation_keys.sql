@@ -5,7 +5,7 @@
 INSERT INTO text_constant (language_id, `key`, value) VALUES
 (1, 'auth.skipToAdmin', 'Zum Admin'),
 (1, 'admin.nav.language', 'Sprache'),
-(1, 'admin.skills.edit', 'Faehigkeit bearbeiten'),
+(1, 'admin.skills.edit', 'Fähigkeit bearbeiten'),
 (1, 'admin.translations.filterByLanguage', 'Nach Sprache filtern'),
 (1, 'admin.users.addNickname', 'Spitznamen hinzufuegen'),
 (1, 'admin.users.edit', 'Benutzer bearbeiten'),
