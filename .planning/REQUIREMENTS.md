@@ -31,7 +31,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **USER-02**: Admin can assign multiple nicknames to a user
 - [x] **USER-03**: Admin can assign skill ratings to users (user-skill-proficiency)
 - [x] **USER-04**: Admin can edit and delete users
-- [ ] **USER-05**: User list with search and image preview
+- [x] **USER-05**: User list with search and image preview
 
 ### Skill Management
 
@@ -157,7 +157,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | USER-02 | Phase 2 | Complete |
 | USER-03 | Phase 2 | Complete |
 | USER-04 | Phase 2 | Complete |
-| USER-05 | Phase 2 | Pending |
+| USER-05 | Phase 2 | Complete |
 | SKILL-01 | Phase 2 | Complete |
 | SKILL-02 | Phase 2 | Complete |
 | SKILL-03 | Phase 2 | Complete |
