@@ -60,7 +60,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **BRKT-03**: Bracket data model uses match tree structure (next_match_id foreign key)
 - [x] **BRKT-04**: Admin can create and delete brackets
 - [x] **BRKT-05**: Admin can select match winner with automatic advancement to next round
-- [ ] **BRKT-06**: Visual bracket tree display (SVG/canvas, responsive)
+- [x] **BRKT-06**: Visual bracket tree display (SVG/canvas, responsive)
 
 ### Tournament Formats (OOP Strategy Pattern)
 
@@ -174,7 +174,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BRKT-03 | Phase 4 | Complete |
 | BRKT-04 | Phase 4 | Complete |
 | BRKT-05 | Phase 4 | Complete |
-| BRKT-06 | Phase 4 | Pending |
+| BRKT-06 | Phase 4 | Complete |
 | SEED-01 | Phase 4 | Complete |
 | SEED-02 | Phase 4 | Complete |
 | SEED-03 | Phase 4 | Complete |
