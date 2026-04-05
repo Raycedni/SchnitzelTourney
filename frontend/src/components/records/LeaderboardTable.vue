@@ -30,7 +30,7 @@ function formatWinRate(rate: number | null): string {
   >
     <Column :header="'#'" style="width: 60px">
       <template #body="{ index }">
-        <span class="text-2xl font-bold text-gray-700">{{ index + 1 }}</span>
+        <span class="text-2xl font-bold text-st-gold">{{ index + 1 }}</span>
       </template>
     </Column>
     <Column :header="$t('admin.records.user')">
@@ -45,10 +45,10 @@ function formatWinRate(rate: number | null): string {
             :alt="data.userName"
             class="w-8 h-8 rounded-full object-cover"
           />
-          <div v-else class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 text-xs">
+          <div v-else class="w-8 h-8 rounded-full bg-st-surface flex items-center justify-center text-st-text-dim text-xs">
             --
           </div>
-          <span class="font-medium">{{ data.userName }}</span>
+          <span class="font-medium text-st-text">{{ data.userName }}</span>
         </div>
       </template>
     </Column>

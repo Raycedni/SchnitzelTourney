@@ -97,11 +97,11 @@ function onNewUserFileSelect(event: FileUploadSelectEvent) {
 function statusClass(status: string) {
   switch (status) {
     case 'DRAFT':
-      return 'bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs'
+      return 'bg-blue-900/30 text-blue-400 border border-blue-800 px-2 py-1 rounded-full text-xs font-semibold'
     case 'ACTIVE':
-      return 'bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs'
+      return 'bg-green-900/30 text-green-400 border border-green-800 px-2 py-1 rounded-full text-xs font-semibold'
     case 'COMPLETE':
-      return 'bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs'
+      return 'bg-st-surface text-st-text-muted border border-st-border px-2 py-1 rounded-full text-xs font-semibold'
     default:
       return 'px-2 py-1 rounded-full text-xs'
   }
@@ -278,7 +278,7 @@ onMounted(async () => {
 <template>
   <div class="max-w-2xl space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">
+      <h1 class="text-2xl font-bold text-st-text">
         {{ isEdit ? $t('admin.tournaments.edit') : $t('admin.tournaments.createNew') }}
       </h1>
     </div>
@@ -286,12 +286,12 @@ onMounted(async () => {
     <!-- Tournament Metadata Form -->
     <div class="space-y-4">
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.tournaments.name') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.tournaments.name') }}</label>
         <InputText v-model="name" class="w-full" />
       </div>
 
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.tournaments.picture') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.tournaments.picture') }}</label>
         <div v-if="currentPictureUrl" class="mb-2">
           <img :src="currentPictureUrl" alt="" class="w-20 h-20 rounded-lg object-cover" />
         </div>
@@ -305,7 +305,7 @@ onMounted(async () => {
       </div>
 
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.tournaments.skills') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.tournaments.skills') }}</label>
         <MultiSelect
           v-model="selectedSkillIds"
           :options="skills"
@@ -327,7 +327,7 @@ onMounted(async () => {
 
       <!-- Status display and actions (edit only) -->
       <div v-if="isEdit && tournament">
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.tournaments.status') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.tournaments.status') }}</label>
         <div class="flex items-center gap-3">
           <span :class="statusClass(tournament.status)">{{ tournament.status }}</span>
           <div class="flex gap-2">
@@ -356,7 +356,7 @@ onMounted(async () => {
 
       <!-- Seeding Strategy (edit, DRAFT only) -->
       <div v-if="isEdit && tournament?.status === 'DRAFT'">
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.bracket.seedingStrategy') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.bracket.seedingStrategy') }}</label>
         <div class="flex items-center gap-2">
           <SelectButton
             v-model="seedingStrategy"
@@ -368,14 +368,14 @@ onMounted(async () => {
           <span
             v-if="selectedSkillIds.length === 0"
             v-tooltip="$t('admin.bracket.seeding.noSkillsTooltip')"
-            class="pi pi-info-circle text-gray-400 cursor-help"
+            class="pi pi-info-circle text-st-text-dim cursor-help"
           />
         </div>
       </div>
 
       <!-- Completion Mode (edit, DRAFT only) -->
       <div v-if="isEdit && tournament?.status === 'DRAFT'">
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.bracket.completionMode') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.bracket.completionMode') }}</label>
         <SelectButton
           v-model="completionMode"
           :options="completionOptions"
@@ -413,22 +413,22 @@ onMounted(async () => {
     </div>
 
     <!-- Participant Management (edit mode only) -->
-    <div v-if="isEdit" class="space-y-4 border-t pt-6">
-      <h2 class="text-xl font-bold">
+    <div v-if="isEdit" class="space-y-4 border-t border-st-border pt-6">
+      <h2 class="text-xl font-bold text-st-text">
         {{ $t('admin.tournaments.participants') }}
-        <span class="text-sm font-normal text-gray-500">({{ participants.length }})</span>
+        <span class="text-sm font-normal text-st-text-dim">({{ participants.length }})</span>
       </h2>
 
       <!-- Frozen state banners -->
       <div
         v-if="tournament?.status === 'ACTIVE'"
-        class="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg p-4"
+        class="bg-st-gold/10 border border-st-gold/30 text-st-gold rounded-lg p-4"
       >
         {{ $t('admin.tournaments.participantFrozen') }}
       </div>
       <div
         v-if="tournament?.status === 'COMPLETE'"
-        class="bg-gray-100 border border-gray-200 text-gray-700 rounded-lg p-4"
+        class="bg-st-surface border border-st-border text-st-text-muted rounded-lg p-4"
       >
         {{ $t('admin.tournaments.tournamentComplete') }}
       </div>
@@ -453,12 +453,12 @@ onMounted(async () => {
             >
               <img
                 :src="option.pictureUrl || '/default-avatar.png'"
-                class="w-8 h-8 rounded-full object-cover"
+                class="w-8 h-8 rounded-full object-cover ring-1 ring-st-border"
                 :alt="option.name"
               />
               <div class="flex-1">
-                <div class="font-bold">{{ option.name }}</div>
-                <div v-if="option.skillRatings.length" class="flex gap-2 text-xs text-gray-500">
+                <div class="font-bold text-st-text">{{ option.name }}</div>
+                <div v-if="option.skillRatings.length" class="flex gap-2 text-xs text-st-text-dim">
                   <span v-for="sr in option.skillRatings" :key="sr.skillId">
                     {{ $t(sr.skillNameKey) }}: {{ sr.rating }}
                   </span>
@@ -480,7 +480,7 @@ onMounted(async () => {
         <div
           v-for="p in participants"
           :key="p.id"
-          class="bg-white rounded-lg p-4 shadow-sm relative"
+          class="bg-st-card rounded-lg p-4 border border-st-border relative hover:border-st-gold/40 transition-colors"
         >
           <Button
             v-if="tournament?.status === 'DRAFT'"
@@ -499,11 +499,11 @@ onMounted(async () => {
               class="w-10 h-10 rounded-full object-cover"
               :alt="p.userName"
             />
-            <span class="text-sm text-center">{{ p.userName }}</span>
+            <span class="text-sm text-center text-st-text">{{ p.userName }}</span>
           </div>
         </div>
       </div>
-      <div v-else class="text-center text-gray-500 py-8">
+      <div v-else class="text-center text-st-text-dim py-8">
         {{ $t('admin.tournaments.noParticipants') }}
       </div>
     </div>
@@ -522,11 +522,11 @@ onMounted(async () => {
     <Dialog v-model:visible="showCreateDialog" modal :header="$t('admin.tournaments.createUser')" class="w-96">
       <div class="space-y-4">
         <div>
-          <label class="block text-sm mb-1">{{ $t('admin.users.name') }}</label>
+          <label class="block text-sm mb-1 text-st-text-muted">{{ $t('admin.users.name') }}</label>
           <InputText v-model="newUserName" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm mb-1">{{ $t('admin.users.picture') }}</label>
+          <label class="block text-sm mb-1 text-st-text-muted">{{ $t('admin.users.picture') }}</label>
           <FileUpload
             mode="basic"
             accept="image/*"

@@ -23,8 +23,8 @@ const isClickable = computed(() =>
 )
 
 const strokeColor = computed(() => {
-  if (props.match.winner) return '#22C55E'
-  return '#D1D5DB'
+  if (props.match.winner) return '#FACC15'
+  return '#444444'
 })
 
 const clipId1 = computed(() => `avatar-clip-${props.match.id}-1`)
@@ -56,7 +56,7 @@ function onClick() {
       :height="MATCH_HEIGHT"
       rx="6"
       ry="6"
-      fill="white"
+      fill="#1C1C1C"
       :stroke="strokeColor"
       stroke-width="1.5"
       :style="{ transition: 'stroke 200ms ease-in-out' }"
@@ -76,14 +76,14 @@ function onClick() {
         :clip-path="`url(#${clipId1})`"
         preserveAspectRatio="xMidYMid slice"
       />
-      <circle v-else cx="18" cy="16" r="10" fill="#E5E7EB" />
-      <text x="32" y="20" font-size="12" fill="#1F2937" dominant-baseline="middle">
+      <circle v-else cx="18" cy="16" r="10" fill="#333333" />
+      <text x="32" y="20" font-size="12" fill="#F5F5F5" dominant-baseline="middle">
         {{ match.participant1.userName }}
       </text>
       <text
         v-if="match.participant1Score != null"
         :x="MATCH_WIDTH - 8" y="20"
-        font-size="12" font-weight="bold" fill="#1F2937"
+        font-size="12" font-weight="bold" fill="#F5F5F5"
         text-anchor="end" dominant-baseline="middle"
       >
         {{ match.participant1Score }}
@@ -94,13 +94,13 @@ function onClick() {
     <text
       v-if="!match.participant1 && match.isBye"
       x="32" y="20"
-      font-size="12" font-style="italic" fill="#6B7280" dominant-baseline="middle"
+      font-size="12" font-style="italic" fill="#737373" dominant-baseline="middle"
     >
       {{ t('admin.bracket.bye') }}
     </text>
 
     <!-- Divider line -->
-    <line x1="0" y1="32" :x2="MATCH_WIDTH" y2="32" stroke="#E5E7EB" stroke-width="1" />
+    <line x1="0" y1="32" :x2="MATCH_WIDTH" y2="32" stroke="#333333" stroke-width="1" />
 
     <!-- Participant 2 slot -->
     <g v-if="match.participant2" :style="{ opacity: isLoser(2) ? 0.4 : 1, transition: 'opacity 200ms ease-out' }">
@@ -116,14 +116,14 @@ function onClick() {
         :clip-path="`url(#${clipId2})`"
         preserveAspectRatio="xMidYMid slice"
       />
-      <circle v-else cx="18" cy="48" r="10" fill="#E5E7EB" />
-      <text x="32" y="48" font-size="12" fill="#1F2937" dominant-baseline="middle">
+      <circle v-else cx="18" cy="48" r="10" fill="#333333" />
+      <text x="32" y="48" font-size="12" fill="#F5F5F5" dominant-baseline="middle">
         {{ match.participant2.userName }}
       </text>
       <text
         v-if="match.participant2Score != null"
         :x="MATCH_WIDTH - 8" y="48"
-        font-size="12" font-weight="bold" fill="#1F2937"
+        font-size="12" font-weight="bold" fill="#F5F5F5"
         text-anchor="end" dominant-baseline="middle"
       >
         {{ match.participant2Score }}
@@ -134,7 +134,7 @@ function onClick() {
     <text
       v-if="!match.participant2 && match.isBye"
       x="32" y="48"
-      font-size="12" font-style="italic" fill="#6B7280" dominant-baseline="middle"
+      font-size="12" font-style="italic" fill="#737373" dominant-baseline="middle"
     >
       {{ t('admin.bracket.bye') }}
     </text>

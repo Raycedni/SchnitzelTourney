@@ -48,17 +48,17 @@ onMounted(async () => {
 
 <template>
   <div class="space-y-6">
-    <h1 class="text-2xl font-bold">{{ $t('admin.records.title') }}</h1>
+    <h1 class="text-2xl font-bold text-st-text">{{ $t('admin.records.title') }}</h1>
 
     <!-- Leaderboard section -->
     <div>
-      <h2 class="text-xl font-bold mb-3">{{ $t('admin.records.leaderboard') }}</h2>
+      <h2 class="text-xl font-bold mb-3 text-st-text">{{ $t('admin.records.leaderboard') }}</h2>
       <LeaderboardTable :entries="leaderboard" @select-user="onSelectUser" />
     </div>
 
     <!-- User records detail (shown when user selected) -->
     <div v-if="selectedUserId">
-      <h2 class="text-xl font-bold mb-3">{{ selectedUserName }}</h2>
+      <h2 class="text-xl font-bold mb-3 text-st-text">{{ selectedUserName }}</h2>
       <UserRecordsList :records="userRecords" />
     </div>
   </div>

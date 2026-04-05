@@ -98,7 +98,7 @@ onMounted(loadLanguages)
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">{{ $t('admin.languages.title') }}</h1>
+      <h1 class="text-2xl font-bold text-st-text">{{ $t('admin.languages.title') }}</h1>
       <Button :label="$t('admin.languages.createNew')" icon="pi pi-plus" @click="openCreate" />
     </div>
 
@@ -132,11 +132,11 @@ onMounted(loadLanguages)
     <Dialog v-model:visible="dialogVisible" :header="isEditing ? $t('common.edit') : $t('admin.languages.createNew')" modal class="w-full max-w-md">
       <div class="space-y-4">
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.languages.code') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.languages.code') }}</label>
           <InputText v-model="formCode" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.languages.name') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.languages.name') }}</label>
           <InputText v-model="formName" class="w-full" />
         </div>
       </div>

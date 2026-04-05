@@ -54,11 +54,11 @@ function confirmDelete(tournament: TournamentResponse) {
 function statusClass(status: string) {
   switch (status) {
     case 'DRAFT':
-      return 'bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs'
+      return 'bg-blue-900/30 text-blue-400 border border-blue-800 px-2 py-1 rounded-full text-xs font-semibold'
     case 'ACTIVE':
-      return 'bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs'
+      return 'bg-green-900/30 text-green-400 border border-green-800 px-2 py-1 rounded-full text-xs font-semibold'
     case 'COMPLETE':
-      return 'bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs'
+      return 'bg-st-surface text-st-text-muted border border-st-border px-2 py-1 rounded-full text-xs font-semibold'
     default:
       return 'px-2 py-1 rounded-full text-xs'
   }
@@ -70,7 +70,7 @@ onMounted(loadTournaments)
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">{{ $t('admin.tournaments.title') }}</h1>
+      <h1 class="text-2xl font-bold text-st-text">{{ $t('admin.tournaments.title') }}</h1>
       <Button :label="$t('admin.tournaments.createNew')" icon="pi pi-plus" @click="router.push('/admin/tournaments/new')" />
     </div>
 
@@ -79,7 +79,7 @@ onMounted(loadTournaments)
       <Button :label="$t('common.search')" icon="pi pi-search" @click="onSearch" />
     </div>
 
-    <div v-if="tournaments.length === 0 && !loading" class="text-center text-gray-500 py-8">
+    <div v-if="tournaments.length === 0 && !loading" class="text-center text-st-text-dim py-8">
       {{ $t('admin.tournaments.noTournaments') }}
     </div>
 
@@ -92,7 +92,7 @@ onMounted(loadTournaments)
             :alt="data.name"
             class="w-10 h-10 rounded-lg object-cover"
           />
-          <div v-else class="w-10 h-10 rounded-lg bg-gray-200 flex items-center justify-center text-gray-400">
+          <div v-else class="w-10 h-10 rounded-lg bg-st-surface flex items-center justify-center text-st-text-dim">
             --
           </div>
         </template>

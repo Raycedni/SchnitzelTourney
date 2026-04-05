@@ -57,7 +57,7 @@ onMounted(loadUsers)
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">{{ $t('admin.users.title') }}</h1>
+      <h1 class="text-2xl font-bold text-st-text">{{ $t('admin.users.title') }}</h1>
       <Button :label="$t('admin.users.createNew')" icon="pi pi-plus" @click="router.push('/admin/users/new')" />
     </div>
 
@@ -73,9 +73,9 @@ onMounted(loadUsers)
             v-if="data.pictureUrl"
             :src="data.pictureUrl"
             :alt="data.name"
-            class="w-10 h-10 rounded-full object-cover"
+            class="w-10 h-10 rounded-full object-cover ring-2 ring-st-border"
           />
-          <div v-else class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-400">
+          <div v-else class="w-10 h-10 rounded-full bg-st-surface flex items-center justify-center text-st-text-dim">
             --
           </div>
         </template>

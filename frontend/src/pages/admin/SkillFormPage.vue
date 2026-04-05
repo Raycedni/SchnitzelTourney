@@ -84,14 +84,14 @@ onMounted(async () => {
 <template>
   <div class="max-w-2xl space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">
+      <h1 class="text-2xl font-bold text-st-text">
         {{ isEdit ? $t('admin.skills.edit') : $t('admin.skills.createNew') }}
       </h1>
     </div>
 
     <div class="space-y-4">
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.skills.picture') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.skills.picture') }}</label>
         <div v-if="currentPictureUrl" class="mb-2">
           <img :src="currentPictureUrl" alt="" class="w-20 h-20 rounded-lg object-cover" />
         </div>
@@ -104,14 +104,14 @@ onMounted(async () => {
         />
       </div>
 
-      <div v-for="lang in languages" :key="lang.id" class="border rounded-lg p-4 space-y-3">
-        <h3 class="font-semibold text-sm text-gray-600">{{ lang.name }} ({{ lang.code }})</h3>
+      <div v-for="lang in languages" :key="lang.id" class="border border-st-border rounded-lg p-4 space-y-3 bg-st-card">
+        <h3 class="font-semibold text-sm text-st-gold">{{ lang.name }} ({{ lang.code }})</h3>
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.skills.name') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.skills.name') }}</label>
           <InputText v-model="names[lang.code]" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.skills.description') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.skills.description') }}</label>
           <InputText v-model="descriptions[lang.code]" class="w-full" />
         </div>
       </div>

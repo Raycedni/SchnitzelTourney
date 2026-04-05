@@ -19,23 +19,23 @@ function formatDate(dateStr: string): string {
 </script>
 
 <template>
-  <div v-if="records.length === 0" class="text-center text-gray-500 py-8">
+  <div v-if="records.length === 0" class="text-center text-st-text-dim py-8">
     {{ $t('admin.records.noRecords') }}
   </div>
   <div v-else class="space-y-3">
     <div
       v-for="record in records"
       :key="record.id"
-      class="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 shadow-sm"
+      class="flex items-center justify-between p-4 bg-st-card rounded-lg border border-st-border hover:border-st-gold/40 transition-colors"
     >
       <div class="flex items-center gap-4">
         <PlacementBadge :placement="record.placement" />
         <div>
-          <div class="font-medium">{{ record.tournamentName }}</div>
-          <div class="text-sm text-gray-500">{{ formatDate(record.createdAt) }}</div>
+          <div class="font-medium text-st-text">{{ record.tournamentName }}</div>
+          <div class="text-sm text-st-text-dim">{{ formatDate(record.createdAt) }}</div>
         </div>
       </div>
-      <div class="text-sm font-medium text-gray-700">
+      <div class="text-sm font-medium text-st-text-muted">
         W: {{ record.wins }} - L: {{ record.losses }}
       </div>
     </div>

@@ -128,12 +128,12 @@ onMounted(async () => {
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">{{ $t('admin.translations.title') }}</h1>
+      <h1 class="text-2xl font-bold text-st-text">{{ $t('admin.translations.title') }}</h1>
       <Button :label="$t('common.create')" icon="pi pi-plus" @click="openCreate" />
     </div>
 
     <div class="flex gap-2 items-center">
-      <label class="text-sm font-medium">{{ $t('admin.translations.filterByLanguage') }}:</label>
+      <label class="text-sm font-medium text-st-text-muted">{{ $t('admin.translations.filterByLanguage') }}:</label>
       <Select
         v-model="filterLanguageId"
         :options="languages"
@@ -177,7 +177,7 @@ onMounted(async () => {
     <Dialog v-model:visible="dialogVisible" :header="isEditing ? $t('common.edit') : $t('common.create')" modal class="w-full max-w-lg">
       <div class="space-y-4">
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.translations.language') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.translations.language') }}</label>
           <Select
             v-model="formLanguageId"
             :options="languages"
@@ -187,11 +187,11 @@ onMounted(async () => {
           />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.translations.key') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.translations.key') }}</label>
           <InputText v-model="formKey" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('admin.translations.value') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.translations.value') }}</label>
           <Textarea v-model="formValue" rows="3" class="w-full" />
         </div>
       </div>

@@ -91,19 +91,19 @@ onMounted(async () => {
 <template>
   <div class="max-w-2xl space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">
+      <h1 class="text-2xl font-bold text-st-text">
         {{ isEdit ? $t('admin.users.edit') : $t('admin.users.createNew') }}
       </h1>
     </div>
 
     <div class="space-y-4">
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.users.name') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.users.name') }}</label>
         <InputText v-model="name" class="w-full" />
       </div>
 
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.users.picture') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.users.picture') }}</label>
         <div v-if="currentPictureUrl" class="mb-2">
           <img :src="currentPictureUrl" alt="" class="w-20 h-20 rounded-lg object-cover" />
         </div>
@@ -117,17 +117,17 @@ onMounted(async () => {
       </div>
 
       <div>
-        <label class="block text-sm font-medium mb-1">{{ $t('admin.users.nicknames') }}</label>
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.users.nicknames') }}</label>
         <div class="flex flex-wrap gap-2 mb-2">
           <span
             v-for="(nick, idx) in nicknames"
             :key="idx"
-            class="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
+            class="inline-flex items-center gap-1 px-3 py-1 bg-st-gold/15 text-st-gold rounded-full text-sm border border-st-gold/30"
           >
             {{ nick }}
             <button
               type="button"
-              class="ml-1 text-blue-600 hover:text-blue-900"
+              class="ml-1 text-st-gold hover:text-st-orange"
               @click="removeNickname(idx)"
             >
               &times;
@@ -151,8 +151,8 @@ onMounted(async () => {
       <Button :label="$t('common.cancel')" severity="secondary" text @click="router.push('/admin/users')" />
     </div>
 
-    <div v-if="isEdit" class="mt-6 border-t pt-4">
-      <h2 class="text-xl font-bold mb-3">{{ $t('admin.users.records') }}</h2>
+    <div v-if="isEdit" class="mt-6 border-t border-st-border pt-4">
+      <h2 class="text-xl font-bold mb-3 text-st-text">{{ $t('admin.users.records') }}</h2>
       <UserRecordsList :records="userRecords" />
     </div>
   </div>

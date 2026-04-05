@@ -141,7 +141,7 @@ onMounted(async () => {
 <template>
   <div class="p-4">
     <div v-if="loading" class="flex justify-center py-12">
-      <i class="pi pi-spinner pi-spin text-2xl text-gray-400"></i>
+      <i class="pi pi-spinner pi-spin text-2xl text-st-gold"></i>
     </div>
 
     <template v-if="!loading && tournament && bracket">
@@ -154,7 +154,7 @@ onMounted(async () => {
             rounded
             @click="router.push(`/admin/tournaments/${tournamentId}/edit`)"
           />
-          <h1 class="text-2xl font-bold">{{ tournament.name }} - {{ $t('admin.bracket.title') }}</h1>
+          <h1 class="text-2xl font-bold text-st-text">{{ tournament.name }} <span class="text-st-text-muted">-</span> <span class="st-gradient-text">{{ $t('admin.bracket.title') }}</span></h1>
         </div>
         <div class="flex gap-2">
           <Button
@@ -175,7 +175,7 @@ onMounted(async () => {
 
       <!-- Bracket SVG viewport: scrollable + pinch zoom per D-04 -->
       <div
-        class="overflow-auto border rounded-lg bg-gray-50"
+        class="overflow-auto border border-st-border rounded-lg bg-st-card"
         style="touch-action: pan-x pan-y pinch-zoom;"
       >
         <BracketSvg
@@ -196,11 +196,11 @@ onMounted(async () => {
       <!-- Celebration overlay for auto-complete (D-12) -->
       <div
         v-if="showCelebration"
-        class="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50"
       >
-        <div class="bg-white rounded-xl p-8 max-w-md text-center shadow-2xl">
-          <h2 class="text-2xl font-bold mb-2">{{ $t('admin.bracket.winner') }}</h2>
-          <p class="text-3xl font-bold mb-4">{{ winnerName }}</p>
+        <div class="bg-st-card border border-st-gold/50 rounded-2xl p-8 max-w-md text-center shadow-2xl">
+          <h2 class="text-2xl font-bold mb-2 text-st-gold">{{ $t('admin.bracket.winner') }}</h2>
+          <p class="text-3xl font-bold mb-4 st-gradient-text">{{ winnerName }}</p>
           <div class="flex gap-3 justify-center">
             <Button :label="$t('admin.bracket.viewRecords')" @click="goToRecords" />
             <Button

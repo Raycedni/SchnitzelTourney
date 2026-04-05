@@ -51,7 +51,7 @@ onMounted(loadSkills)
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">{{ $t('admin.skills.title') }}</h1>
+      <h1 class="text-2xl font-bold text-st-text">{{ $t('admin.skills.title') }}</h1>
       <Button :label="$t('admin.skills.createNew')" icon="pi pi-plus" @click="router.push('/admin/skills/new')" />
     </div>
 
@@ -64,7 +64,7 @@ onMounted(loadSkills)
             :alt="$t(data.nameKey)"
             class="w-10 h-10 rounded object-cover"
           />
-          <div v-else class="w-10 h-10 rounded bg-gray-200 flex items-center justify-center text-gray-400">
+          <div v-else class="w-10 h-10 rounded bg-st-surface flex items-center justify-center text-st-text-dim">
             --
           </div>
         </template>

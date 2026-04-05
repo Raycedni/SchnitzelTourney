@@ -31,23 +31,23 @@ async function onSubmit() {
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-100">
-    <div class="max-w-md w-full p-8 bg-white rounded-lg shadow-lg">
-      <h1 class="text-2xl font-bold text-center mb-6">{{ $t('app.title') }}</h1>
-      <h2 class="text-lg text-center mb-8 text-gray-600">{{ $t('auth.login') }}</h2>
+  <div class="min-h-screen flex items-center justify-center bg-st-black">
+    <div class="max-w-md w-full p-8 bg-st-card rounded-2xl border border-st-border shadow-2xl">
+      <h1 class="text-2xl font-bold text-center mb-2 st-gradient-text">{{ $t('app.title') }}</h1>
+      <h2 class="text-lg text-center mb-8 text-st-text-muted">{{ $t('auth.login') }}</h2>
       <form @submit.prevent="onSubmit" class="space-y-4">
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('auth.username') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('auth.username') }}</label>
           <InputText v-model="username" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">{{ $t('auth.password') }}</label>
+          <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('auth.password') }}</label>
           <Password v-model="password" :feedback="false" toggleMask class="w-full" />
         </div>
         <Button type="submit" :label="$t('auth.login')" :loading="loading" class="w-full" />
       </form>
       <div class="mt-4 text-center">
-        <router-link to="/admin/users" class="text-blue-600 hover:underline">
+        <router-link to="/admin/users" class="text-st-gold hover:text-st-orange transition-colors">
           {{ $t('auth.skipToAdmin') }}
         </router-link>
       </div>

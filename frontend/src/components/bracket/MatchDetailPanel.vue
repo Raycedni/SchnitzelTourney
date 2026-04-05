@@ -66,18 +66,18 @@ async function selectWinner(winnerId: number) {
   >
     <div v-if="match" class="space-y-6">
       <!-- Participant 1 -->
-      <div v-if="match.participant1" class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+      <div v-if="match.participant1" class="flex items-center gap-4 p-4 bg-st-surface rounded-lg border border-st-border">
         <img
           :src="match.participant1.userPictureUrl || '/default-avatar.png'"
           :alt="match.participant1.userName"
           class="w-12 h-12 rounded-full object-cover"
         />
         <div class="flex-1">
-          <div class="font-bold text-lg">{{ match.participant1.userName }}</div>
+          <div class="font-bold text-lg text-st-text">{{ match.participant1.userName }}</div>
         </div>
         <div class="flex items-center gap-3">
           <div class="text-center">
-            <label class="block text-xs text-gray-500 mb-1">{{ t('admin.bracket.score') }}</label>
+            <label class="block text-xs text-st-text-dim mb-1">{{ t('admin.bracket.score') }}</label>
             <InputNumber
               v-model="participant1Score"
               :min="0"
@@ -95,21 +95,21 @@ async function selectWinner(winnerId: number) {
         </div>
       </div>
 
-      <div class="text-center text-gray-400 font-bold text-sm">VS</div>
+      <div class="text-center text-st-gold font-bold text-sm">VS</div>
 
       <!-- Participant 2 -->
-      <div v-if="match.participant2" class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+      <div v-if="match.participant2" class="flex items-center gap-4 p-4 bg-st-surface rounded-lg border border-st-border">
         <img
           :src="match.participant2.userPictureUrl || '/default-avatar.png'"
           :alt="match.participant2.userName"
           class="w-12 h-12 rounded-full object-cover"
         />
         <div class="flex-1">
-          <div class="font-bold text-lg">{{ match.participant2.userName }}</div>
+          <div class="font-bold text-lg text-st-text">{{ match.participant2.userName }}</div>
         </div>
         <div class="flex items-center gap-3">
           <div class="text-center">
-            <label class="block text-xs text-gray-500 mb-1">{{ t('admin.bracket.score') }}</label>
+            <label class="block text-xs text-st-text-dim mb-1">{{ t('admin.bracket.score') }}</label>
             <InputNumber
               v-model="participant2Score"
               :min="0"

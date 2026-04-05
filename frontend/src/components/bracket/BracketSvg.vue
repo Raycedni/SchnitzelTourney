@@ -88,8 +88,8 @@ function connectorPath(match: MatchWithPosition): string {
 }
 
 function connectorColor(match: MatchWithPosition): string {
-  if (match.winner) return '#22C55E'
-  return '#9CA3AF'
+  if (match.winner) return '#FACC15'
+  return '#444444'
 }
 
 function onMatchClick(match: MatchWithPosition) {
@@ -113,7 +113,7 @@ function onMatchClick(match: MatchWithPosition) {
       text-anchor="middle"
       font-size="14"
       font-weight="bold"
-      fill="#4B5563"
+      fill="#FACC15"
     >
       {{ getRoundLabel(r) }}
     </text>
