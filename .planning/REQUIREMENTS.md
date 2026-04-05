@@ -20,24 +20,24 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **I18N-01**: Database-driven translation key system (not file-based)
 - [x] **I18N-02**: German and English supported as default languages
-- [ ] **I18N-03**: Admin can create/edit/delete languages
-- [ ] **I18N-04**: Admin can create/edit/delete text constants per language
+- [x] **I18N-03**: Admin can create/edit/delete languages
+- [x] **I18N-04**: Admin can create/edit/delete text constants per language
 - [x] **I18N-05**: All UI labels load from translation key API
 - [x] **I18N-06**: Language switching in the frontend without page reload
 
 ### User Management
 
-- [ ] **USER-01**: Admin can create users with name and picture
-- [ ] **USER-02**: Admin can assign multiple nicknames to a user
-- [ ] **USER-03**: Admin can assign skill ratings to users (user-skill-proficiency)
-- [ ] **USER-04**: Admin can edit and delete users
+- [x] **USER-01**: Admin can create users with name and picture
+- [x] **USER-02**: Admin can assign multiple nicknames to a user
+- [x] **USER-03**: Admin can assign skill ratings to users (user-skill-proficiency)
+- [x] **USER-04**: Admin can edit and delete users
 - [ ] **USER-05**: User list with search and image preview
 
 ### Skill Management
 
-- [ ] **SKILL-01**: Admin can create skills with localized name, picture, and description
-- [ ] **SKILL-02**: Admin can edit and delete skills
-- [ ] **SKILL-03**: Skill names and descriptions follow i18n key system
+- [x] **SKILL-01**: Admin can create skills with localized name, picture, and description
+- [x] **SKILL-02**: Admin can edit and delete skills
+- [x] **SKILL-03**: Skill names and descriptions follow i18n key system
 
 ### Tournament Management
 
@@ -90,7 +90,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Authentication Scaffolding
 
-- [ ] **AUTH-01**: Login API endpoint exists but does not enforce access control
+- [x] **AUTH-01**: Login API endpoint exists but does not enforce access control
 - [x] **AUTH-02**: Login UI page exists but can be bypassed
 - [x] **AUTH-03**: Spring Security filter chain configured for future enforcement toggle
 
@@ -149,18 +149,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-06 | Phase 1 | Complete |
 | I18N-01 | Phase 2 | Complete |
 | I18N-02 | Phase 2 | Complete |
-| I18N-03 | Phase 2 | Pending |
-| I18N-04 | Phase 2 | Pending |
+| I18N-03 | Phase 2 | Complete |
+| I18N-04 | Phase 2 | Complete |
 | I18N-05 | Phase 2 | Complete |
 | I18N-06 | Phase 2 | Complete |
-| USER-01 | Phase 2 | Pending |
-| USER-02 | Phase 2 | Pending |
-| USER-03 | Phase 2 | Pending |
-| USER-04 | Phase 2 | Pending |
+| USER-01 | Phase 2 | Complete |
+| USER-02 | Phase 2 | Complete |
+| USER-03 | Phase 2 | Complete |
+| USER-04 | Phase 2 | Complete |
 | USER-05 | Phase 2 | Pending |
-| SKILL-01 | Phase 2 | Pending |
-| SKILL-02 | Phase 2 | Pending |
-| SKILL-03 | Phase 2 | Pending |
+| SKILL-01 | Phase 2 | Complete |
+| SKILL-02 | Phase 2 | Complete |
+| SKILL-03 | Phase 2 | Complete |
 | TOURN-01 | Phase 3 | Pending |
 | TOURN-02 | Phase 3 | Pending |
 | TOURN-03 | Phase 3 | Pending |
@@ -184,7 +184,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REC-01 | Phase 4 | Pending |
 | REC-02 | Phase 4 | Pending |
 | REC-03 | Phase 4 | Pending |
-| AUTH-01 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
 | FMT-01 | Phase 5 | Pending |
