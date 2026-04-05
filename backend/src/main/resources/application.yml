@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://db:3306/schnitzeltourney
+    username: ${DB_USER:schnitzeltourney}
+    password: ${DB_PASSWORD:schnitzeltourney}
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+server:
+  port: 8080
