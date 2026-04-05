@@ -70,7 +70,7 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md -- Backend data layer: Flyway migrations (schema + i18n keys), JPA entities, repositories, DTOs, MapStruct mappers, services, REST controllers for tournaments and participants
-- [ ] 03-02-PLAN.md -- Frontend tournament pages: API client, routes, sidebar nav, TournamentsPage list, TournamentFormPage with participant management (search, inline creation, duplicate handling, status controls)
+- [x] 03-02-PLAN.md -- Frontend tournament pages: API client, routes, sidebar nav, TournamentsPage list, TournamentFormPage with participant management (search, inline creation, duplicate handling, status controls)
 
 ### Phase 4: Brackets, Seeding & Records
 **Goal**: Admins can generate seeded brackets, run matches to completion with visual feedback, and view historical tournament records per player
