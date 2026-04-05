@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **INFRA-02**: MariaDB runs as a dedicated Docker service with persistent volume
 - [x] **INFRA-03**: Backend service starts only after MariaDB is healthy (healthcheck)
 - [x] **INFRA-04**: Database schema managed via Flyway migrations
-- [ ] **INFRA-05**: Frontend served via Nginx container as SPA
+- [x] **INFRA-05**: Frontend served via Nginx container as SPA
 - [ ] **INFRA-06**: LAN access documentation with port forwarding instructions (access from phone/other devices)
 
 ### Internationalization
@@ -145,7 +145,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-02 | Phase 1 | Complete |
 | INFRA-03 | Phase 1 | Complete |
 | INFRA-04 | Phase 1 | Complete |
-| INFRA-05 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Complete |
 | INFRA-06 | Phase 1 | Pending |
 | I18N-01 | Phase 2 | Pending |
 | I18N-02 | Phase 2 | Pending |

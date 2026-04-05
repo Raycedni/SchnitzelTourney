@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md -- Backend scaffold with Spring Boot, Maven, Flyway, and Docker Compose with MariaDB healthcheck
-- [ ] 01-02-PLAN.md -- Frontend scaffold with Vue 3, Vite, Tailwind CSS v4, Nginx config, and Dockerfile
+- [x] 01-02-PLAN.md -- Frontend scaffold with Vue 3, Vite, Tailwind CSS v4, Nginx config, and Dockerfile
 - [ ] 01-03-PLAN.md -- LAN access documentation and full Docker stack end-to-end verification
 
 ### Phase 2: Entity Management & i18n
