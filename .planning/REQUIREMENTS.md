@@ -86,7 +86,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **REC-01**: System records which users participated in which tournament
 - [x] **REC-02**: System records final placement per user per tournament
-- [ ] **REC-03**: Records view showing user tournament history and placements
+- [x] **REC-03**: Records view showing user tournament history and placements
 
 ### Authentication Scaffolding
 
@@ -183,7 +183,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SEED-06 | Phase 4 | Complete |
 | REC-01 | Phase 4 | Complete |
 | REC-02 | Phase 4 | Complete |
-| REC-03 | Phase 4 | Pending |
+| REC-03 | Phase 4 | Complete |
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |

@@ -90,7 +90,7 @@ Plans:
 - [x] 04-01-PLAN.md -- Backend data layer: Flyway migrations (V8-V11), JPA entities (BracketMatch, TournamentRecord), enums, repositories, DTOs, MapStruct mappers
 - [x] 04-02-PLAN.md -- Backend business logic: seeding strategies (Strategy Pattern), bracket generation algorithm, match progression, record generation, REST controllers
 - [x] 04-03-PLAN.md -- Frontend bracket UI: API client extensions, tournament form seeding/completion controls, BracketViewPage with custom SVG bracket tree, match detail panel
-- [ ] 04-04-PLAN.md -- Frontend records: RecordsPage with leaderboard, user records tab, PlacementBadge, sidebar navigation
+- [x] 04-04-PLAN.md -- Frontend records: RecordsPage with leaderboard, user records tab, PlacementBadge, sidebar navigation
 
 ### Phase 5: Additional Tournament Formats
 **Goal**: Admins can select from multiple tournament formats (Double Elimination, Consolation Bracket, Round Robin, King of the Hill, Stepladder) in addition to Single Elimination, each with appropriate visual display
