@@ -46,7 +46,7 @@ Plans:
   3. Admin can add a new language, create text constants for it, and switch the frontend language without a page reload
   4. A login page exists and a login API endpoint responds, but accessing admin features does not require authentication
   5. All UI labels throughout the app load from the translation API (no hardcoded display strings)
-**Plans**: 4 plans
+**Plans**: 5 plans
 **UI hint**: yes
 
 Plans:
@@ -54,6 +54,7 @@ Plans:
 - [x] 02-02-PLAN.md -- Frontend scaffolding: Vue Router, Pinia, vue-i18n, PrimeVue, AdminLayout, page stubs
 - [x] 02-03-PLAN.md -- Backend API: DTOs, MapStruct mappers, services, REST controllers for all entities
 - [x] 02-04-PLAN.md -- Frontend CRUD pages: Users, Skills, Languages, Translations, Login with PrimeVue components
+- [ ] 02-05-PLAN.md -- Gap closure: seed 16 missing translation keys, dynamic language switcher
 
 ### Phase 3: Tournaments & Participants
 **Goal**: Admins can create tournaments, associate skills, assign participants with a rich search UI, and manage tournament lifecycle status
@@ -64,12 +65,12 @@ Plans:
   2. Admin can assign participants to a tournament using a searchable dropdown that shows user images, and can create a new user inline during assignment
   3. Admin can remove a participant from a tournament before brackets are generated
   4. Tournament moves through Draft, Active, and Complete statuses with appropriate restrictions at each stage
-**Plans**: TBD
+**Plans**: 2 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md -- Backend data layer: Flyway migrations (schema + i18n keys), JPA entities, repositories, DTOs, MapStruct mappers, services, REST controllers for tournaments and participants
+- [ ] 03-02-PLAN.md -- Frontend tournament pages: API client, routes, sidebar nav, TournamentsPage list, TournamentFormPage with participant management (search, inline creation, duplicate handling, status controls)
 
 ### Phase 4: Brackets, Seeding & Records
 **Goal**: Admins can generate seeded brackets, run matches to completion with visual feedback, and view historical tournament records per player
@@ -115,7 +116,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 0/3 | Planning complete | - |
-| 2. Entity Management & i18n | 0/4 | Planning complete | - |
-| 3. Tournaments & Participants | 0/2 | Not started | - |
+| 2. Entity Management & i18n | 0/5 | Gap closure planned | - |
+| 3. Tournaments & Participants | 0/2 | Planning complete | - |
 | 4. Brackets, Seeding & Records | 0/3 | Not started | - |
 | 5. Additional Tournament Formats | 0/3 | Not started | - |
