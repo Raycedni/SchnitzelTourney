@@ -18,8 +18,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Internationalization
 
-- [ ] **I18N-01**: Database-driven translation key system (not file-based)
-- [ ] **I18N-02**: German and English supported as default languages
+- [x] **I18N-01**: Database-driven translation key system (not file-based)
+- [x] **I18N-02**: German and English supported as default languages
 - [ ] **I18N-03**: Admin can create/edit/delete languages
 - [ ] **I18N-04**: Admin can create/edit/delete text constants per language
 - [ ] **I18N-05**: All UI labels load from translation key API
@@ -92,7 +92,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **AUTH-01**: Login API endpoint exists but does not enforce access control
 - [ ] **AUTH-02**: Login UI page exists but can be bypassed
-- [ ] **AUTH-03**: Spring Security filter chain configured for future enforcement toggle
+- [x] **AUTH-03**: Spring Security filter chain configured for future enforcement toggle
 
 ## v2 Requirements
 
@@ -147,8 +147,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-04 | Phase 1 | Complete |
 | INFRA-05 | Phase 1 | Complete |
 | INFRA-06 | Phase 1 | Complete |
-| I18N-01 | Phase 2 | Pending |
-| I18N-02 | Phase 2 | Pending |
+| I18N-01 | Phase 2 | Complete |
+| I18N-02 | Phase 2 | Complete |
 | I18N-03 | Phase 2 | Pending |
 | I18N-04 | Phase 2 | Pending |
 | I18N-05 | Phase 2 | Pending |
@@ -186,7 +186,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REC-03 | Phase 4 | Pending |
 | AUTH-01 | Phase 2 | Pending |
 | AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
+| AUTH-03 | Phase 2 | Complete |
 | FMT-01 | Phase 5 | Pending |
 | FMT-02 | Phase 5 | Pending |
 | FMT-03 | Phase 5 | Pending |
