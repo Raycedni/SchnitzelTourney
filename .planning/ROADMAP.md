@@ -46,13 +46,14 @@ Plans:
   3. Admin can add a new language, create text constants for it, and switch the frontend language without a page reload
   4. A login page exists and a login API endpoint responds, but accessing admin features does not require authentication
   5. All UI labels throughout the app load from the translation API (no hardcoded display strings)
-**Plans**: TBD
+**Plans**: 4 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md -- Backend data layer: Maven deps, Flyway migrations, JPA entities, repositories, configs, file storage
+- [ ] 02-02-PLAN.md -- Frontend scaffolding: Vue Router, Pinia, vue-i18n, PrimeVue, AdminLayout, page stubs
+- [ ] 02-03-PLAN.md -- Backend API: DTOs, MapStruct mappers, services, REST controllers for all entities
+- [ ] 02-04-PLAN.md -- Frontend CRUD pages: Users, Skills, Languages, Translations, Login with PrimeVue components
 
 ### Phase 3: Tournaments & Participants
 **Goal**: Admins can create tournaments, associate skills, assign participants with a rich search UI, and manage tournament lifecycle status
@@ -114,7 +115,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 0/3 | Planning complete | - |
-| 2. Entity Management & i18n | 0/3 | Not started | - |
+| 2. Entity Management & i18n | 0/4 | Planning complete | - |
 | 3. Tournaments & Participants | 0/2 | Not started | - |
 | 4. Brackets, Seeding & Records | 0/3 | Not started | - |
 | 5. Additional Tournament Formats | 0/3 | Not started | - |
