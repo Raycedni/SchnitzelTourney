@@ -7,13 +7,16 @@ import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
 import FileUpload, { type FileUploadSelectEvent } from 'primevue/fileupload'
 import MultiSelect from 'primevue/multiselect'
+import SelectButton from 'primevue/selectbutton'
 import AutoComplete, { type AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import Dialog from 'primevue/dialog'
+import Tooltip from 'primevue/tooltip'
 import {
   getTournament,
   createTournament,
   updateTournament,
   updateTournamentStatus,
+  generateBracket,
   addParticipant,
   removeParticipant,
   searchUsersForTournament,
@@ -35,9 +38,27 @@ const tournamentId = computed(() => Number(route.params.id))
 // Tournament metadata
 const name = ref('')
 const selectedSkillIds = ref<number[]>([])
+const seedingStrategy = ref<'RANDOM' | 'SKILL_BASED' | 'STREAK_BASED'>('RANDOM')
+const completionMode = ref<'AUTO_COMPLETE' | 'MANUAL'>('AUTO_COMPLETE')
 const selectedFile = ref<File | null>(null)
 const currentPictureUrl = ref<string | null>(null)
 const saving = ref(false)
+const generating = ref(false)
+
+const seedingOptions = computed(() => [
+  { label: t('admin.bracket.seeding.random'), value: 'RANDOM' as const },
+  {
+    label: t('admin.bracket.seeding.skillBased'),
+    value: 'SKILL_BASED' as const,
+    disabled: selectedSkillIds.value.length === 0
+  },
+  { label: t('admin.bracket.seeding.streakBased'), value: 'STREAK_BASED' as const },
+])
+
+const completionOptions = computed(() => [
+  { label: t('admin.bracket.completion.autoComplete'), value: 'AUTO_COMPLETE' as const },
+  { label: t('admin.bracket.completion.manual'), value: 'MANUAL' as const },
+])
 
 // Loaded data
 const tournament = ref<TournamentResponse | null>(null)
@@ -104,7 +125,12 @@ async function onSave() {
   }
   saving.value = true
   try {
-    const data = { name: name.value.trim(), skillIds: selectedSkillIds.value }
+    const data = {
+      name: name.value.trim(),
+      skillIds: selectedSkillIds.value,
+      seedingStrategy: seedingStrategy.value,
+      completionMode: completionMode.value,
+    }
     if (isEdit.value) {
       await updateTournament(tournamentId.value, data, selectedFile.value ?? undefined)
       toast.add({ severity: 'success', summary: t('common.saved'), life: 2000 })
@@ -217,6 +243,18 @@ async function onRemoveParticipant(participantId: number) {
   }
 }
 
+async function onGenerateBracket() {
+  generating.value = true
+  try {
+    await generateBracket(tournamentId.value)
+    router.push(`/admin/tournaments/${tournamentId.value}/bracket`)
+  } catch (e) {
+    toast.add({ severity: 'error', summary: t('common.error'), detail: t('admin.bracket.generateError'), life: 3000 })
+  } finally {
+    generating.value = false
+  }
+}
+
 onMounted(async () => {
   try {
     skills.value = await getSkills()
@@ -226,6 +264,8 @@ onMounted(async () => {
       tournament.value = data
       name.value = data.name
       selectedSkillIds.value = [...data.skillIds]
+      seedingStrategy.value = data.seedingStrategy ?? 'RANDOM'
+      completionMode.value = data.completionMode ?? 'AUTO_COMPLETE'
       currentPictureUrl.value = data.pictureUrl
       participants.value = data.participants ?? []
     }
@@ -312,6 +352,58 @@ onMounted(async () => {
             />
           </div>
         </div>
+      </div>
+
+      <!-- Seeding Strategy (edit, DRAFT only) -->
+      <div v-if="isEdit && tournament?.status === 'DRAFT'">
+        <label class="block text-sm font-medium mb-1">{{ $t('admin.bracket.seedingStrategy') }}</label>
+        <div class="flex items-center gap-2">
+          <SelectButton
+            v-model="seedingStrategy"
+            :options="seedingOptions"
+            optionLabel="label"
+            optionValue="value"
+            optionDisabled="disabled"
+          />
+          <span
+            v-if="selectedSkillIds.length === 0"
+            v-tooltip="$t('admin.bracket.seeding.noSkillsTooltip')"
+            class="pi pi-info-circle text-gray-400 cursor-help"
+          />
+        </div>
+      </div>
+
+      <!-- Completion Mode (edit, DRAFT only) -->
+      <div v-if="isEdit && tournament?.status === 'DRAFT'">
+        <label class="block text-sm font-medium mb-1">{{ $t('admin.bracket.completionMode') }}</label>
+        <SelectButton
+          v-model="completionMode"
+          :options="completionOptions"
+          optionLabel="label"
+          optionValue="value"
+        />
+      </div>
+
+      <!-- Generate Bracket button (DRAFT, >= 2 participants) -->
+      <div v-if="isEdit && tournament?.status === 'DRAFT' && participants.length >= 2">
+        <Button
+          :label="$t('admin.bracket.generate')"
+          icon="pi pi-sitemap"
+          severity="primary"
+          :loading="generating"
+          @click="onGenerateBracket"
+        />
+      </div>
+
+      <!-- View Bracket link (ACTIVE or COMPLETE) -->
+      <div v-if="isEdit && tournament && (tournament.status === 'ACTIVE' || tournament.status === 'COMPLETE')">
+        <Button
+          :label="$t('admin.bracket.viewBracket')"
+          icon="pi pi-eye"
+          severity="info"
+          outlined
+          @click="router.push(`/admin/tournaments/${tournamentId}/bracket`)"
+        />
       </div>
     </div>
 

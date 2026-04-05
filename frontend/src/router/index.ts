@@ -18,6 +18,8 @@ const router = createRouter({
         { path: 'tournaments', component: () => import('@/pages/admin/TournamentsPage.vue') },
         { path: 'tournaments/new', component: () => import('@/pages/admin/TournamentFormPage.vue') },
         { path: 'tournaments/:id/edit', component: () => import('@/pages/admin/TournamentFormPage.vue') },
+        { path: 'tournaments/:id/bracket', component: () => import('@/pages/admin/BracketViewPage.vue') },
+        { path: 'records', component: () => import('@/pages/admin/RecordsPage.vue') },
         { path: 'languages', component: () => import('@/pages/admin/LanguagesPage.vue') },
         { path: 'translations', component: () => import('@/pages/admin/TranslationsPage.vue') },
       ],

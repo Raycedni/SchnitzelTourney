@@ -4,11 +4,41 @@ export interface TournamentResponse {
   picturePath: string | null
   pictureUrl: string | null
   status: 'DRAFT' | 'ACTIVE' | 'COMPLETE'
+  seedingStrategy: 'RANDOM' | 'SKILL_BASED' | 'STREAK_BASED'
+  completionMode: 'AUTO_COMPLETE' | 'MANUAL'
   skillIds: number[]
   participants: TournamentParticipantResponse[]
   participantCount: number
   skillCount: number
   createdAt: string
+}
+
+export interface BracketMatchParticipant {
+  id: number
+  userId: number
+  userName: string
+  userPictureUrl: string | null
+  seedPosition: number | null
+}
+
+export interface BracketMatchResponse {
+  id: number
+  roundNumber: number
+  matchPosition: number
+  participant1: BracketMatchParticipant | null
+  participant2: BracketMatchParticipant | null
+  winner: BracketMatchParticipant | null
+  participant1Score: number | null
+  participant2Score: number | null
+  isBye: boolean
+  nextMatchId: number | null
+  nextMatchSlot: number | null
+}
+
+export interface BracketResponse {
+  tournamentId: number
+  totalRounds: number
+  matches: BracketMatchResponse[]
 }
 
 export interface TournamentParticipantResponse {
@@ -40,7 +70,7 @@ export async function getTournament(id: number): Promise<TournamentResponse> {
 }
 
 export async function createTournament(
-  data: { name: string; skillIds: number[] },
+  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string },
   picture?: File
 ): Promise<TournamentResponse> {
   const formData = new FormData()
@@ -53,7 +83,7 @@ export async function createTournament(
 
 export async function updateTournament(
   id: number,
-  data: { name: string; skillIds: number[] },
+  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string },
   picture?: File
 ): Promise<TournamentResponse> {
   const formData = new FormData()
@@ -107,4 +137,40 @@ export async function searchUsersForTournament(tournamentId: number, query: stri
   const res = await fetch(`/api/tournaments/${tournamentId}/participants/search?query=${encodeURIComponent(query)}`)
   if (!res.ok) throw new Error(`Search failed: ${res.status}`)
   return res.json()
+}
+
+export async function generateBracket(tournamentId: number): Promise<BracketResponse> {
+  const res = await fetch(`/api/tournaments/${tournamentId}/bracket`, { method: 'POST' })
+  if (!res.ok) throw new Error(`Failed to generate bracket: ${res.status}`)
+  return res.json()
+}
+
+export async function getBracket(tournamentId: number): Promise<BracketResponse> {
+  const res = await fetch(`/api/tournaments/${tournamentId}/bracket`)
+  if (!res.ok) throw new Error(`Failed to fetch bracket: ${res.status}`)
+  return res.json()
+}
+
+export async function deleteBracket(tournamentId: number): Promise<void> {
+  const res = await fetch(`/api/tournaments/${tournamentId}/bracket`, { method: 'DELETE' })
+  if (!res.ok) throw new Error(`Failed to delete bracket: ${res.status}`)
+}
+
+export async function recordMatchResult(
+  tournamentId: number,
+  matchId: number,
+  data: { winnerId: number; participant1Score?: number; participant2Score?: number }
+): Promise<BracketMatchResponse> {
+  const res = await fetch(`/api/tournaments/${tournamentId}/matches/${matchId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  if (!res.ok) throw new Error(`Failed to record match result: ${res.status}`)
+  return res.json()
+}
+
+export async function completeTournament(tournamentId: number): Promise<void> {
+  const res = await fetch(`/api/tournaments/${tournamentId}/complete`, { method: 'POST' })
+  if (!res.ok) throw new Error(`Failed to complete tournament: ${res.status}`)
 }
