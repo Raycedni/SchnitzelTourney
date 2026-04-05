@@ -51,7 +51,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md -- Backend data layer: Maven deps, Flyway migrations, JPA entities, repositories, configs, file storage
-- [ ] 02-02-PLAN.md -- Frontend scaffolding: Vue Router, Pinia, vue-i18n, PrimeVue, AdminLayout, page stubs
+- [x] 02-02-PLAN.md -- Frontend scaffolding: Vue Router, Pinia, vue-i18n, PrimeVue, AdminLayout, page stubs
 - [ ] 02-03-PLAN.md -- Backend API: DTOs, MapStruct mappers, services, REST controllers for all entities
 - [ ] 02-04-PLAN.md -- Frontend CRUD pages: Users, Skills, Languages, Translations, Login with PrimeVue components
 
