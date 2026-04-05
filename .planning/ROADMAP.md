@@ -87,7 +87,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 04-01-PLAN.md -- Backend data layer: Flyway migrations (V8-V11), JPA entities (BracketMatch, TournamentRecord), enums, repositories, DTOs, MapStruct mappers
+- [x] 04-01-PLAN.md -- Backend data layer: Flyway migrations (V8-V11), JPA entities (BracketMatch, TournamentRecord), enums, repositories, DTOs, MapStruct mappers
 - [ ] 04-02-PLAN.md -- Backend business logic: seeding strategies (Strategy Pattern), bracket generation algorithm, match progression, record generation, REST controllers
 - [ ] 04-03-PLAN.md -- Frontend bracket UI: API client extensions, tournament form seeding/completion controls, BracketViewPage with custom SVG bracket tree, match detail panel
 - [ ] 04-04-PLAN.md -- Frontend records: RecordsPage with leaderboard, user records tab, PlacementBadge, sidebar navigation
@@ -120,5 +120,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 1. Foundation & Infrastructure | 0/3 | Planning complete | - |
 | 2. Entity Management & i18n | 0/5 | Gap closure planned | - |
 | 3. Tournaments & Participants | 0/3 | Gap closure planned | - |
-| 4. Brackets, Seeding & Records | 0/4 | Planning complete | - |
+| 4. Brackets, Seeding & Records | 1/4 | In Progress|  |
 | 5. Additional Tournament Formats | 0/3 | Not started | - |

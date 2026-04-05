@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 4 context gathered
-last_updated: "2026-04-05T20:41:16.983Z"
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-04-05T21:24:46.858Z"
 last_activity: 2026-04-05
 progress:
   total_phases: 5
-  completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
+  completed_phases: 2
+  total_plans: 12
+  completed_plans: 12
   percent: 0
 ---
 
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 02 P05 | 1min | 2 tasks | 3 files |
 | Phase 03 P01 | 6min | 2 tasks | 22 files |
 | Phase 03 P02 | 3min | 2 tasks | 5 files |
+| Phase 04 P01 | 3min | 2 tasks | 22 files |
 
 ## Accumulated Context
 
@@ -86,6 +87,8 @@ Recent decisions affecting current work:
 - [Phase 02]: Fallback locale list preserved when API unavailable
 - [Phase 03]: No unique constraint on tournament_participant per D-02; EntityGraph for detail views; JPQL nickname search
 - [Phase 03]: Move participant implemented as remove+re-add for simplicity
+- [Phase 04]: JPQL constructor expression for LeaderboardEntry avoids N+1 and returns pre-aggregated results
+- [Phase 04]: Seeding strategy and completion mode stored as VARCHAR enum strings with defaults for backward compatibility
 
 ### Pending Todos
 
@@ -98,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-05T20:41:16.957Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-brackets-seeding-records/04-CONTEXT.md
+Last session: 2026-04-05T21:24:46.838Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None

@@ -57,7 +57,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **BRKT-01**: Single-elimination bracket generation from assigned participants
 - [ ] **BRKT-02**: Automatic BYE handling for non-power-of-2 participant counts (evenly distributed)
-- [ ] **BRKT-03**: Bracket data model uses match tree structure (next_match_id foreign key)
+- [x] **BRKT-03**: Bracket data model uses match tree structure (next_match_id foreign key)
 - [ ] **BRKT-04**: Admin can create and delete brackets
 - [ ] **BRKT-05**: Admin can select match winner with automatic advancement to next round
 - [ ] **BRKT-06**: Visual bracket tree display (SVG/canvas, responsive)
@@ -79,13 +79,13 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SEED-02**: Random seeding strategy
 - [ ] **SEED-03**: Skill-based seeding strategy (uses user-skill proficiency ratings)
 - [ ] **SEED-04**: Streak-based seeding strategy (loss streaks get favorable matchups, win streaks get harder ones)
-- [ ] **SEED-05**: Admin can select which seeding strategy to use before bracket generation
+- [x] **SEED-05**: Admin can select which seeding strategy to use before bracket generation
 - [ ] **SEED-06**: Streak strategy has explicit fallback for cold-start (no history yet)
 
 ### Records
 
-- [ ] **REC-01**: System records which users participated in which tournament
-- [ ] **REC-02**: System records final placement per user per tournament
+- [x] **REC-01**: System records which users participated in which tournament
+- [x] **REC-02**: System records final placement per user per tournament
 - [ ] **REC-03**: Records view showing user tournament history and placements
 
 ### Authentication Scaffolding
@@ -171,7 +171,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PART-03 | Phase 3 | Complete |
 | BRKT-01 | Phase 4 | Pending |
 | BRKT-02 | Phase 4 | Pending |
-| BRKT-03 | Phase 4 | Pending |
+| BRKT-03 | Phase 4 | Complete |
 | BRKT-04 | Phase 4 | Pending |
 | BRKT-05 | Phase 4 | Pending |
 | BRKT-06 | Phase 4 | Pending |
@@ -179,10 +179,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SEED-02 | Phase 4 | Pending |
 | SEED-03 | Phase 4 | Pending |
 | SEED-04 | Phase 4 | Pending |
-| SEED-05 | Phase 4 | Pending |
+| SEED-05 | Phase 4 | Complete |
 | SEED-06 | Phase 4 | Pending |
-| REC-01 | Phase 4 | Pending |
-| REC-02 | Phase 4 | Pending |
+| REC-01 | Phase 4 | Complete |
+| REC-02 | Phase 4 | Complete |
 | REC-03 | Phase 4 | Pending |
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
