@@ -19,6 +19,8 @@ public class TournamentResponse {
     private String picturePath;
     private String pictureUrl;
     private TournamentStatus status;
+    private String seedingStrategy;
+    private String completionMode;
     private Set<Long> skillIds;
     private List<TournamentParticipantResponse> participants;
     private int participantCount;

@@ -15,5 +15,9 @@ public class TournamentCreateRequest {
     @NotBlank
     private String name;
 
+    private String seedingStrategy;
+
+    private String completionMode;
+
     private Set<Long> skillIds;
 }

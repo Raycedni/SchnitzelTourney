@@ -32,6 +32,14 @@ public class Tournament {
     @Column(nullable = false, length = 20)
     private TournamentStatus status = TournamentStatus.DRAFT;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "seeding_strategy", length = 20)
+    private SeedingStrategy seedingStrategy = SeedingStrategy.RANDOM;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "completion_mode", length = 20)
+    private CompletionMode completionMode = CompletionMode.AUTO_COMPLETE;
+
     @ManyToMany
     @JoinTable(
         name = "tournament_skill",
