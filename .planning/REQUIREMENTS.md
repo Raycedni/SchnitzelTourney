@@ -41,17 +41,17 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tournament Management
 
-- [ ] **TOURN-01**: Admin can create tournaments with name and picture
-- [ ] **TOURN-02**: Admin can assign skills used in a tournament
-- [ ] **TOURN-03**: Admin can load existing tournaments
-- [ ] **TOURN-04**: Admin can delete tournaments
-- [ ] **TOURN-05**: Tournament has status lifecycle (Draft -> Active -> Complete)
+- [x] **TOURN-01**: Admin can create tournaments with name and picture
+- [x] **TOURN-02**: Admin can assign skills used in a tournament
+- [x] **TOURN-03**: Admin can load existing tournaments
+- [x] **TOURN-04**: Admin can delete tournaments
+- [x] **TOURN-05**: Tournament has status lifecycle (Draft -> Active -> Complete)
 
 ### Participant Assignment
 
-- [ ] **PART-01**: Admin can assign users to a tournament via searchable dropdown with image preview
-- [ ] **PART-02**: Admin can create new users inline during assignment process
-- [ ] **PART-03**: Admin can remove participants from a tournament (before bracket generation)
+- [x] **PART-01**: Admin can assign users to a tournament via searchable dropdown with image preview
+- [x] **PART-02**: Admin can create new users inline during assignment process
+- [x] **PART-03**: Admin can remove participants from a tournament (before bracket generation)
 
 ### Bracket Engine
 
@@ -161,14 +161,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SKILL-01 | Phase 2 | Complete |
 | SKILL-02 | Phase 2 | Complete |
 | SKILL-03 | Phase 2 | Complete |
-| TOURN-01 | Phase 3 | Pending |
-| TOURN-02 | Phase 3 | Pending |
-| TOURN-03 | Phase 3 | Pending |
-| TOURN-04 | Phase 3 | Pending |
-| TOURN-05 | Phase 3 | Pending |
-| PART-01 | Phase 3 | Pending |
-| PART-02 | Phase 3 | Pending |
-| PART-03 | Phase 3 | Pending |
+| TOURN-01 | Phase 3 | Complete |
+| TOURN-02 | Phase 3 | Complete |
+| TOURN-03 | Phase 3 | Complete |
+| TOURN-04 | Phase 3 | Complete |
+| TOURN-05 | Phase 3 | Complete |
+| PART-01 | Phase 3 | Complete |
+| PART-02 | Phase 3 | Complete |
+| PART-03 | Phase 3 | Complete |
 | BRKT-01 | Phase 4 | Pending |
 | BRKT-02 | Phase 4 | Pending |
 | BRKT-03 | Phase 4 | Pending |
