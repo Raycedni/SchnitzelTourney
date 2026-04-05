@@ -65,12 +65,13 @@ Plans:
   2. Admin can assign participants to a tournament using a searchable dropdown that shows user images, and can create a new user inline during assignment
   3. Admin can remove a participant from a tournament before brackets are generated
   4. Tournament moves through Draft, Active, and Complete statuses with appropriate restrictions at each stage
-**Plans**: 2 plans
+**Plans**: 3 plans
 **UI hint**: yes
 
 Plans:
 - [x] 03-01-PLAN.md -- Backend data layer: Flyway migrations (schema + i18n keys), JPA entities, repositories, DTOs, MapStruct mappers, services, REST controllers for tournaments and participants
 - [x] 03-02-PLAN.md -- Frontend tournament pages: API client, routes, sidebar nav, TournamentsPage list, TournamentFormPage with participant management (search, inline creation, duplicate handling, status controls)
+- [ ] 03-03-PLAN.md -- Gap closure: V7 Flyway patch for 3 missing i18n keys (skillCount, participantCount, createAndAssign)
 
 ### Phase 4: Brackets, Seeding & Records
 **Goal**: Admins can generate seeded brackets, run matches to completion with visual feedback, and view historical tournament records per player
@@ -117,6 +118,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 |-------|----------------|--------|-----------|
 | 1. Foundation & Infrastructure | 0/3 | Planning complete | - |
 | 2. Entity Management & i18n | 0/5 | Gap closure planned | - |
-| 3. Tournaments & Participants | 0/2 | Planning complete | - |
+| 3. Tournaments & Participants | 0/3 | Gap closure planned | - |
 | 4. Brackets, Seeding & Records | 0/3 | Not started | - |
 | 5. Additional Tournament Formats | 0/3 | Not started | - |
