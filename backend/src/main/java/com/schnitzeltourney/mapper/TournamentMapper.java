@@ -11,7 +11,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 
-@Mapper(componentModel = "spring", uses = TournamentParticipantMapper.class)
+@Mapper(componentModel = "spring", uses = TournamentParticipantMapper.class, imports = {SeedingStrategy.class, CompletionMode.class})
 public interface TournamentMapper {
 
     @Mapping(source = "picturePath", target = "pictureUrl", qualifiedByName = "toPictureUrl")
