@@ -8,4 +8,6 @@ import java.util.List;
 public interface TournamentParticipantRepository extends JpaRepository<TournamentParticipant, Long> {
 
     List<TournamentParticipant> findByTournamentId(Long tournamentId);
+
+    boolean existsByTournamentIdAndUserId(Long tournamentId, Long userId);
 }
