@@ -177,8 +177,8 @@ function getRoundLabel(roundNumber: number): string {
     <!-- Consolation match label -->
     <text
       v-if="consolationPositioned.length > 0"
-      :x="consolationPositioned[0].x + MATCH_WIDTH / 2"
-      :y="consolationPositioned[0].y - 8"
+      :x="consolationPositioned[0]!.x + MATCH_WIDTH / 2"
+      :y="consolationPositioned[0]!.y - 8"
       text-anchor="middle"
       font-size="14"
       font-weight="bold"

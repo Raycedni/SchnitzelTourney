@@ -89,7 +89,7 @@ function onMatchClick(match: MatchWithPosition) {
           :x1="match.x + MATCH_WIDTH / 2"
           :y1="match.y + MATCH_HEIGHT"
           :x2="match.x + MATCH_WIDTH / 2"
-          :y2="matchesPositioned[i + 1].y"
+          :y2="matchesPositioned[i + 1]!.y"
           :stroke="match.winner ? '#FACC15' : '#444444'"
           stroke-width="1.5"
         />

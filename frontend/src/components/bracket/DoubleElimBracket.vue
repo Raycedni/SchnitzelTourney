@@ -247,8 +247,8 @@ function onMatchClick(match: MatchWithPosition) {
     <!-- Grand Final label -->
     <text
       v-if="grandFinalPositioned.length > 0"
-      :x="grandFinalPositioned[0].x + MATCH_WIDTH / 2"
-      :y="grandFinalPositioned[0].y - 8"
+      :x="grandFinalPositioned[0]!.x + MATCH_WIDTH / 2"
+      :y="grandFinalPositioned[0]!.y - 8"
       text-anchor="middle"
       font-size="16"
       font-weight="bold"
