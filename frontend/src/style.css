@@ -116,6 +116,38 @@ body {
   border-radius: 0.75rem;
   overflow: hidden;
   border: 1px solid #333333;
+  width: 100%;
+}
+
+.p-datatable table,
+[data-pc-name="datatable"] table {
+  width: 100% !important;
+  table-layout: auto;
+}
+
+/* PrimeVue 4 unstyled mode renders tables without classes — force full width */
+main table {
+  width: 100% !important;
+}
+
+main table th,
+main table td {
+  padding: 0.75rem 1rem !important;
+  vertical-align: middle !important;
+}
+
+/* Actions column: compact, no stretch */
+main table th:last-child,
+main table td:last-child {
+  width: 1% !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+/* Numeric/small columns: center and compact */
+main table td:has(.pi),
+main table td:has(button) {
+  text-align: center;
 }
 
 .p-datatable .p-datatable-thead > tr > th {
@@ -149,6 +181,18 @@ body {
 
 .p-datatable .p-datatable-tbody > tr > td {
   border-color: #2A2A2A !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  padding: 0.75rem 1rem !important;
+}
+
+/* Ensure actions column doesn't grow too wide */
+.p-datatable .p-datatable-thead > tr > th:last-child,
+.p-datatable .p-datatable-tbody > tr > td:last-child {
+  width: 1%;
+  white-space: nowrap;
 }
 
 /* Paginator */
@@ -337,9 +381,48 @@ body {
   border-color: #FACC15 !important;
 }
 
-.p-multiselect-overlay {
+.p-multiselect-overlay,
+[data-pc-section="overlay"],
+[data-pc-section="panel"],
+[data-pc-name="multiselect"] [data-pc-section="overlay"],
+[data-pc-name="select"] [data-pc-section="overlay"],
+[data-pc-name="autocomplete"] [data-pc-section="overlay"] {
   background: #1C1C1C !important;
-  border: 1px solid #333333 !important;
+  border: 1px solid #444444 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+  z-index: 1000 !important;
+}
+
+/* Overlay list items */
+[data-pc-section="overlay"] [data-pc-section="option"],
+[data-pc-section="overlay"] [data-pc-section="item"],
+[data-pc-section="overlay"] li {
+  color: #F5F5F5 !important;
+  padding: 0.5rem 1rem !important;
+}
+
+[data-pc-section="overlay"] [data-pc-section="option"]:hover,
+[data-pc-section="overlay"] [data-pc-section="item"]:hover,
+[data-pc-section="overlay"] li:hover {
+  background: #242424 !important;
+  color: #FACC15 !important;
+}
+
+/* Selected items in overlay */
+[data-pc-section="overlay"] [data-p-selected="true"],
+[data-pc-section="overlay"] [aria-selected="true"] {
+  background: rgba(250, 204, 21, 0.15) !important;
+  color: #FACC15 !important;
+}
+
+/* Filter input inside overlays */
+[data-pc-section="overlay"] input,
+[data-pc-section="filtercontainer"] input {
+  background: #242424 !important;
+  border: 1px solid #444444 !important;
+  color: #F5F5F5 !important;
+  max-width: none !important;
 }
 
 .p-multiselect-option {
@@ -494,6 +577,12 @@ body {
   color: #0A0A0A !important;
 }
 
+/* Hide native file input and "No file chosen" text from PrimeVue FileUpload */
+[data-pc-section="basiccontent"] > input[type="file"],
+[data-pc-section="basiccontent"] > span:not([data-pc-section]) {
+  display: none !important;
+}
+
 /* Password */
 .p-password-input {
   background: #242424 !important;
@@ -528,6 +617,60 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #444444;
+}
+
+/* ===== Layout & Spacing ===== */
+
+/* Form inputs: don't stretch to full 1600px on wide screens */
+main input[type="text"],
+main input[type="password"],
+main input[type="email"],
+main input[type="number"],
+main textarea,
+main [data-pc-name="select"],
+main [data-pc-name="multiselect"],
+main [data-pc-name="autocomplete"] {
+  max-width: 600px;
+}
+
+/* Sidebar: collapsible on mobile */
+@media (max-width: 768px) {
+  aside {
+    width: 100% !important;
+    min-height: auto !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    flex-direction: row !important;
+    padding: 0.5rem !important;
+    border-right: none !important;
+    border-top: 1px solid #333333 !important;
+    overflow-x: auto;
+  }
+
+  aside nav {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.25rem !important;
+  }
+
+  aside nav a {
+    white-space: nowrap;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem;
+  }
+
+  /* Hide sidebar elements not needed on mobile */
+  aside > div:first-child,
+  aside > .mt-auto {
+    display: none !important;
+  }
+
+  main {
+    padding-bottom: 4rem !important; /* Space for bottom nav */
+  }
 }
 
 /* ===== Mobile Tap Target Sizes ===== */

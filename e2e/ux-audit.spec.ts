@@ -332,8 +332,8 @@ test.describe('UX Audit: All Pages', () => {
     await page.goto('/admin/skills/new')
     await waitForPage(page)
 
-    // Should have name input
-    const nameInput = page.locator('input').first()
+    // Should have name input (skip hidden file inputs)
+    const nameInput = page.locator('input:visible').first()
     await expect(nameInput).toBeVisible()
 
     // Save and cancel buttons
