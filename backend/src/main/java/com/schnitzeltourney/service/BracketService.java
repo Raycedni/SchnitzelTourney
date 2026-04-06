@@ -4,6 +4,8 @@ import com.schnitzeltourney.dto.BracketMatchResponse;
 import com.schnitzeltourney.dto.BracketResponse;
 import com.schnitzeltourney.dto.MatchResultRequest;
 import com.schnitzeltourney.entity.*;
+import com.schnitzeltourney.format.FormatStrategy;
+import com.schnitzeltourney.format.FormatStrategyFactory;
 import com.schnitzeltourney.mapper.BracketMatchMapper;
 import com.schnitzeltourney.repository.BracketMatchRepository;
 import com.schnitzeltourney.repository.TournamentRecordRepository;
@@ -14,8 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +27,7 @@ public class BracketService {
     private final TournamentRecordRepository tournamentRecordRepository;
     private final BracketGenerationService bracketGenerationService;
     private final BracketMatchMapper bracketMatchMapper;
+    private final FormatStrategyFactory formatStrategyFactory;
 
     /**
      * Generates a bracket for the tournament with the configured seeding strategy.
@@ -52,13 +54,16 @@ public class BracketService {
         tournament.setStatus(TournamentStatus.ACTIVE);
         tournamentRepository.save(tournament);
 
-        return buildBracketResponse(tournamentId, matches);
+        return buildBracketResponse(tournament, matches);
     }
 
     /**
      * Retrieves the current bracket for a tournament.
      */
     public BracketResponse getBracket(Long tournamentId) {
+        Tournament tournament = tournamentRepository.findById(tournamentId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tournament not found"));
+
         List<BracketMatch> matches = bracketMatchRepository
                 .findByTournamentIdOrderByRoundNumberAscMatchPositionAsc(tournamentId);
 
@@ -66,7 +71,7 @@ public class BracketService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No bracket found for this tournament");
         }
 
-        return buildBracketResponse(tournamentId, matches);
+        return buildBracketResponse(tournament, matches);
     }
 
     /**
@@ -95,6 +100,7 @@ public class BracketService {
 
     /**
      * Records a match result, sets the winner, and auto-advances to the next match.
+     * Supports draws for formats that allow them (winnerId may be null).
      * If this is the final match and AUTO_COMPLETE is set, completes the tournament.
      */
     @Transactional
@@ -111,35 +117,57 @@ public class BracketService {
                     "Cannot record result for a match with pending participants");
         }
 
-        // Validate winner is one of the participants
+        Tournament tournament = match.getTournament();
+        FormatStrategy formatStrategy = formatStrategyFactory.getStrategy(tournament.getFormat());
+
         Long winnerId = request.getWinnerId();
-        if (!winnerId.equals(match.getParticipant1().getId()) &&
-                !winnerId.equals(match.getParticipant2().getId())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Winner must be one of the match participants");
-        }
 
-        TournamentParticipant winner = winnerId.equals(match.getParticipant1().getId())
-                ? match.getParticipant1() : match.getParticipant2();
-
-        match.setWinner(winner);
-        match.setParticipant1Score(request.getParticipant1Score());
-        match.setParticipant2Score(request.getParticipant2Score());
-
-        // Advance winner to next match
-        if (match.getNextMatch() != null) {
-            BracketMatch nextMatch = match.getNextMatch();
-            if (match.getNextMatchSlot() == 1) {
-                nextMatch.setParticipant1(winner);
-            } else {
-                nextMatch.setParticipant2(winner);
+        if (winnerId == null) {
+            // Draw scenario
+            if (!formatStrategy.supportsDraw()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "This tournament format does not support draws");
             }
-            bracketMatchRepository.save(nextMatch);
+            if (request.getParticipant1Score() == null || request.getParticipant2Score() == null
+                    || !request.getParticipant1Score().equals(request.getParticipant2Score())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Draw requires both scores to be set and equal");
+            }
+
+            match.setParticipant1Score(request.getParticipant1Score());
+            match.setParticipant2Score(request.getParticipant2Score());
+            // No winner, no advancement
         } else {
-            // This is the final match -- check auto-complete
-            Tournament tournament = match.getTournament();
-            if (tournament.getCompletionMode() == CompletionMode.AUTO_COMPLETE) {
-                completeTournament(tournamentId);
+            // Winner scenario
+            if (!winnerId.equals(match.getParticipant1().getId()) &&
+                    !winnerId.equals(match.getParticipant2().getId())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Winner must be one of the match participants");
+            }
+
+            TournamentParticipant winner = winnerId.equals(match.getParticipant1().getId())
+                    ? match.getParticipant1() : match.getParticipant2();
+            TournamentParticipant loser = winnerId.equals(match.getParticipant1().getId())
+                    ? match.getParticipant2() : match.getParticipant1();
+
+            match.setWinner(winner);
+            match.setParticipant1Score(request.getParticipant1Score());
+            match.setParticipant2Score(request.getParticipant2Score());
+
+            // Delegate advancement to format strategy
+            List<BracketMatch> advancedMatches = formatStrategy.advanceWinner(match, winner);
+            for (BracketMatch m : advancedMatches) {
+                bracketMatchRepository.save(m);
+            }
+
+            // Handle loser routing (e.g., to losers bracket)
+            formatStrategy.handleLoser(match, loser);
+
+            // Check auto-complete on final match
+            if (match.getNextMatch() == null) {
+                if (tournament.getCompletionMode() == CompletionMode.AUTO_COMPLETE) {
+                    completeTournament(tournamentId);
+                }
             }
         }
 
@@ -148,7 +176,7 @@ public class BracketService {
     }
 
     /**
-     * Completes a tournament: validates all matches have winners, generates records,
+     * Completes a tournament: validates all matches are resolved, generates records,
      * and sets tournament status to COMPLETE.
      */
     @Transactional
@@ -164,114 +192,31 @@ public class BracketService {
         List<BracketMatch> matches = bracketMatchRepository
                 .findByTournamentIdOrderByRoundNumberAscMatchPositionAsc(tournamentId);
 
-        // Validate all non-BYE matches have winners
-        boolean allResolved = matches.stream()
-                .filter(m -> !m.getIsBye())
-                .allMatch(m -> m.getWinner() != null);
+        FormatStrategy formatStrategy = formatStrategyFactory.getStrategy(tournament.getFormat());
 
-        if (!allResolved) {
+        if (!formatStrategy.isComplete(matches)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "All matches must have a winner before completing the tournament");
+                    "All matches must be resolved before completing the tournament");
         }
 
-        // Generate placement records
-        List<TournamentRecord> records = calculatePlacements(tournament, matches);
+        // Generate placement records via format strategy
+        List<TournamentRecord> records = formatStrategy.calculatePlacements(tournament, matches);
         tournamentRecordRepository.saveAll(records);
 
         tournament.setStatus(TournamentStatus.COMPLETE);
         tournamentRepository.save(tournament);
     }
 
-    /**
-     * Calculates placements for all participants based on the round they were eliminated.
-     * Final winner gets placement 1, final loser gets 2, semi-final losers get 3, etc.
-     */
-    private List<TournamentRecord> calculatePlacements(Tournament tournament, List<BracketMatch> matches) {
-        // Group matches by round
-        int maxRound = matches.stream().mapToInt(BracketMatch::getRoundNumber).max().orElse(0);
-
-        // Track each participant's elimination round and win count
-        Map<Long, Integer> eliminationRound = new HashMap<>();
-        Map<Long, Integer> winCounts = new HashMap<>();
-
-        // Find the final match to determine winner
-        BracketMatch finalMatch = matches.stream()
-                .filter(m -> m.getRoundNumber() == maxRound)
-                .findFirst()
-                .orElseThrow();
-
-        // The final match winner is never eliminated
-        if (finalMatch.getWinner() != null) {
-            // Track the tournament winner's userId
-            Long winnerId = finalMatch.getWinner().getUser().getId();
-            eliminationRound.put(winnerId, maxRound + 1); // Never eliminated
-        }
-
-        // For each match, the loser is eliminated in that round
-        for (BracketMatch match : matches) {
-            if (match.getWinner() == null || match.getIsBye()) continue;
-
-            TournamentParticipant loser = match.getWinner().getId().equals(match.getParticipant1().getId())
-                    ? match.getParticipant2() : match.getParticipant1();
-
-            Long loserUserId = loser.getUser().getId();
-            Long winnerUserId = match.getWinner().getUser().getId();
-
-            eliminationRound.putIfAbsent(loserUserId, match.getRoundNumber());
-            winCounts.merge(winnerUserId, 1, Integer::sum);
-        }
-
-        // Sort participants by elimination round descending (later = better placement)
-        List<Map.Entry<Long, Integer>> sortedEntries = eliminationRound.entrySet().stream()
-                .sorted(Map.Entry.<Long, Integer>comparingByValue().reversed()
-                        .thenComparing(Map.Entry::getKey))
-                .toList();
-
-        // Assign placements: participants eliminated in the same round share a placement base
-        List<TournamentRecord> records = new ArrayList<>();
-        int placement = 1;
-        int i = 0;
-        while (i < sortedEntries.size()) {
-            int currentRound = sortedEntries.get(i).getValue();
-            int startPlacement = placement;
-
-            while (i < sortedEntries.size() && sortedEntries.get(i).getValue() == currentRound) {
-                Long userId = sortedEntries.get(i).getKey();
-
-                TournamentRecord record = new TournamentRecord();
-                record.setTournament(tournament);
-                record.setUser(findUserByIdInParticipants(tournament, userId));
-                record.setPlacement(startPlacement);
-                record.setWins(winCounts.getOrDefault(userId, 0));
-                record.setLosses(currentRound > maxRound ? 0 : 1); // Winner has 0 losses
-
-                records.add(record);
-                i++;
-                placement++;
-            }
-        }
-
-        return records;
-    }
-
-    private User findUserByIdInParticipants(Tournament tournament, Long userId) {
-        return tournament.getParticipants().stream()
-                .filter(p -> p.getUser().getId().equals(userId))
-                .map(TournamentParticipant::getUser)
-                .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
-                        "Participant user not found: " + userId));
-    }
-
-    private BracketResponse buildBracketResponse(Long tournamentId, List<BracketMatch> matches) {
+    private BracketResponse buildBracketResponse(Tournament tournament, List<BracketMatch> matches) {
         int totalRounds = matches.stream()
                 .mapToInt(BracketMatch::getRoundNumber)
                 .max()
                 .orElse(0);
 
         BracketResponse response = new BracketResponse();
-        response.setTournamentId(tournamentId);
+        response.setTournamentId(tournament.getId());
         response.setTotalRounds(totalRounds);
+        response.setFormat(tournament.getFormat().name());
         response.setMatches(bracketMatchMapper.toResponseList(matches));
         return response;
     }
