@@ -21,6 +21,8 @@ public class TournamentResponse {
     private TournamentStatus status;
     private String seedingStrategy;
     private String completionMode;
+    private String format;
+    private Boolean bracketResetEnabled;
     private Set<Long> skillIds;
     private List<TournamentParticipantResponse> participants;
     private int participantCount;

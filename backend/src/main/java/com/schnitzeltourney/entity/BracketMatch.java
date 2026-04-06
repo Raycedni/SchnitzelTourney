@@ -56,6 +56,17 @@ public class BracketMatch {
     @Column(name = "is_bye", nullable = false)
     private Boolean isBye = false;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "bracket_side", length = 20)
+    private BracketSide bracketSide = BracketSide.MAIN;
+
+    @ManyToOne
+    @JoinColumn(name = "loser_next_match_id")
+    private BracketMatch loserNextMatch;
+
+    @Column(name = "loser_next_match_slot")
+    private Integer loserNextMatchSlot;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 

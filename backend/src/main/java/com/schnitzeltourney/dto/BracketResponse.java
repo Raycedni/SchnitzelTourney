@@ -11,5 +11,7 @@ public class BracketResponse {
 
     private Long tournamentId;
     private int totalRounds;
+    private String format;
     private List<BracketMatchResponse> matches;
+    private List<StandingsEntry> standings;
 }

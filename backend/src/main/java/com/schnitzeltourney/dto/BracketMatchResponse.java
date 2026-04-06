@@ -16,6 +16,10 @@ public class BracketMatchResponse {
     private Integer participant1Score;
     private Integer participant2Score;
     private boolean isBye;
+    private String bracketSide;
+    private boolean isDraw;
     private Long nextMatchId;
     private Integer nextMatchSlot;
+    private Long loserNextMatchId;
+    private Integer loserNextMatchSlot;
 }

@@ -19,5 +19,9 @@ public class TournamentUpdateRequest {
 
     private String completionMode;
 
+    private String format;
+
+    private Boolean bracketResetEnabled;
+
     private Set<Long> skillIds;
 }

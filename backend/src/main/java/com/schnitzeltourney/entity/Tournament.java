@@ -40,6 +40,13 @@ public class Tournament {
     @Column(name = "completion_mode", length = 20)
     private CompletionMode completionMode = CompletionMode.AUTO_COMPLETE;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "format", length = 30)
+    private TournamentFormat format = TournamentFormat.SINGLE_ELIMINATION;
+
+    @Column(name = "bracket_reset_enabled")
+    private Boolean bracketResetEnabled = false;
+
     @ManyToMany
     @JoinTable(
         name = "tournament_skill",
