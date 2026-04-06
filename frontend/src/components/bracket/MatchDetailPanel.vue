@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
 import Dialog from 'primevue/dialog'
@@ -7,11 +7,14 @@ import Button from 'primevue/button'
 import InputNumber from 'primevue/inputnumber'
 import { recordMatchResult, type BracketMatchResponse } from '@/api/tournaments'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   visible: boolean
   match: BracketMatchResponse | null
   tournamentId: number
-}>()
+  format?: string
+}>(), {
+  format: 'SINGLE_ELIMINATION'
+})
 
 const emit = defineEmits<{
   'update:visible': [value: boolean]
@@ -24,6 +27,15 @@ const toast = useToast()
 const participant1Score = ref<number | null>(null)
 const participant2Score = ref<number | null>(null)
 const submitting = ref(false)
+
+const supportsDraw = computed(() => props.format === 'ROUND_ROBIN')
+
+const canRecordDraw = computed(() =>
+  supportsDraw.value &&
+  participant1Score.value != null &&
+  participant2Score.value != null &&
+  participant1Score.value === participant2Score.value
+)
 
 watch(() => props.visible, (val) => {
   if (val) {
@@ -40,7 +52,26 @@ async function selectWinner(winnerId: number) {
   if (!props.match) return
   submitting.value = true
   try {
-    const data: { winnerId: number; participant1Score?: number; participant2Score?: number } = { winnerId }
+    const data: { winnerId?: number | null; participant1Score?: number; participant2Score?: number } = { winnerId }
+    if (participant1Score.value != null) data.participant1Score = participant1Score.value
+    if (participant2Score.value != null) data.participant2Score = participant2Score.value
+
+    const updated = await recordMatchResult(props.tournamentId, props.match.id, data)
+    toast.add({ severity: 'success', summary: t('admin.bracket.matchRecorded'), life: 2000 })
+    emit('result-recorded', updated)
+    closeDialog()
+  } catch (e) {
+    toast.add({ severity: 'error', summary: t('common.error'), detail: t('admin.bracket.matchError'), life: 3000 })
+  } finally {
+    submitting.value = false
+  }
+}
+
+async function recordDraw() {
+  if (!props.match) return
+  submitting.value = true
+  try {
+    const data: { winnerId?: number | null; participant1Score?: number; participant2Score?: number } = { winnerId: null }
     if (participant1Score.value != null) data.participant1Score = participant1Score.value
     if (participant2Score.value != null) data.participant2Score = participant2Score.value
 
@@ -65,6 +96,11 @@ async function selectWinner(winnerId: number) {
     class="w-full max-w-lg"
   >
     <div v-if="match" class="space-y-6">
+      <!-- Draw state banner -->
+      <div v-if="match.isDraw" class="text-center py-2 px-4 bg-st-gold/10 border border-st-gold/30 rounded-lg">
+        <span class="text-st-gold font-bold text-sm">{{ t('admin.bracket.draw') }}</span>
+      </div>
+
       <!-- Participant 1 -->
       <div v-if="match.participant1" class="flex items-center gap-4 p-4 bg-st-surface rounded-lg border border-st-border">
         <img
@@ -89,7 +125,7 @@ async function selectWinner(winnerId: number) {
             :label="t('admin.bracket.selectWinner')"
             severity="success"
             :loading="submitting"
-            :disabled="!!match.winner"
+            :disabled="!!match.winner || match.isDraw"
             @click="selectWinner(match.participant1.id)"
           />
         </div>
@@ -121,10 +157,24 @@ async function selectWinner(winnerId: number) {
             :label="t('admin.bracket.selectWinner')"
             severity="success"
             :loading="submitting"
-            :disabled="!!match.winner"
+            :disabled="!!match.winner || match.isDraw"
             @click="selectWinner(match.participant2.id)"
           />
         </div>
+      </div>
+
+      <!-- Record as Draw button (Round Robin only) -->
+      <div v-if="supportsDraw" class="text-center">
+        <Button
+          :label="t('admin.bracket.recordDraw')"
+          severity="warn"
+          :loading="submitting"
+          :disabled="!canRecordDraw || match.isDraw"
+          @click="recordDraw"
+        />
+        <p v-if="supportsDraw && !canRecordDraw && !match.isDraw" class="text-xs text-st-text-dim mt-1">
+          {{ t('admin.bracket.drawHint') }}
+        </p>
       </div>
     </div>
   </Dialog>
