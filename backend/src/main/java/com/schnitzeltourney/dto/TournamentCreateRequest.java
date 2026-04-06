@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
 import java.util.Set;
 
 @Data
@@ -24,4 +25,6 @@ public class TournamentCreateRequest {
     private Boolean bracketResetEnabled;
 
     private Set<Long> skillIds;
+
+    private List<TournamentSkillWeightRequest> skillWeights;
 }

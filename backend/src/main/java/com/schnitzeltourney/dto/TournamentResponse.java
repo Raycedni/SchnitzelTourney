@@ -24,6 +24,7 @@ public class TournamentResponse {
     private String format;
     private Boolean bracketResetEnabled;
     private Set<Long> skillIds;
+    private List<TournamentSkillWeightResponse> skillWeights;
     private List<TournamentParticipantResponse> participants;
     private int participantCount;
     private int skillCount;

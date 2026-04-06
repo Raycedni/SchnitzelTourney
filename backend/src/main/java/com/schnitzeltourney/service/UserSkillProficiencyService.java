@@ -31,6 +31,21 @@ public class UserSkillProficiencyService {
                 .toList();
     }
 
+    public List<UserSkillProficiencyResponse> findBySkillId(Long skillId) {
+        return proficiencyRepository.findBySkillId(skillId).stream()
+                .map(this::toResponseWithKeyAndUser)
+                .toList();
+    }
+
+    public UserSkillProficiencyResponse assignBySkill(Long skillId, Long userId, Integer rating) {
+        UserSkillProficiencyRequest request = new UserSkillProficiencyRequest(skillId, rating);
+        return assign(userId, request);
+    }
+
+    public void removeBySkill(Long skillId, Long userId) {
+        remove(userId, skillId);
+    }
+
     public UserSkillProficiencyResponse assign(Long userId, UserSkillProficiencyRequest request) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
@@ -60,6 +75,14 @@ public class UserSkillProficiencyService {
     private UserSkillProficiencyResponse toResponseWithKey(UserSkillProficiency proficiency) {
         UserSkillProficiencyResponse response = proficiencyMapper.toResponse(proficiency);
         response.setSkillNameKey("skill." + proficiency.getSkill().getId() + ".name");
+        return response;
+    }
+
+    private UserSkillProficiencyResponse toResponseWithKeyAndUser(UserSkillProficiency proficiency) {
+        UserSkillProficiencyResponse response = toResponseWithKey(proficiency);
+        response.setUserName(proficiency.getUser().getName());
+        String picturePath = proficiency.getUser().getPicturePath();
+        response.setUserPictureUrl(picturePath != null ? "/api/files/" + picturePath : null);
         return response;
     }
 }

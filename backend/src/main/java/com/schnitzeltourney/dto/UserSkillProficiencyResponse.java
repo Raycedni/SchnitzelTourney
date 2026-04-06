@@ -14,4 +14,6 @@ public class UserSkillProficiencyResponse {
     private Long skillId;
     private String skillNameKey;
     private Integer rating;
+    private String userName;
+    private String userPictureUrl;
 }

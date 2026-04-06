@@ -24,6 +24,7 @@ public interface TournamentMapper {
     @Mapping(target = "completionMode", expression = "java(entity.getCompletionMode() != null ? entity.getCompletionMode().name() : null)")
     @Mapping(target = "format", expression = "java(entity.getFormat() != null ? entity.getFormat().name() : null)")
     @Mapping(target = "bracketResetEnabled", source = "bracketResetEnabled")
+    @Mapping(target = "skillWeights", ignore = true)
     TournamentResponse toListResponse(Tournament entity);
 
     @Mapping(source = "picturePath", target = "pictureUrl", qualifiedByName = "toPictureUrl")
@@ -34,6 +35,7 @@ public interface TournamentMapper {
     @Mapping(target = "completionMode", expression = "java(entity.getCompletionMode() != null ? entity.getCompletionMode().name() : null)")
     @Mapping(target = "format", expression = "java(entity.getFormat() != null ? entity.getFormat().name() : null)")
     @Mapping(target = "bracketResetEnabled", source = "bracketResetEnabled")
+    @Mapping(target = "skillWeights", ignore = true)
     TournamentResponse toDetailResponse(Tournament entity);
 
     @Mapping(target = "id", ignore = true)
