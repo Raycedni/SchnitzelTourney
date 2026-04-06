@@ -332,9 +332,19 @@ onMounted(async () => {
           :placeholder="$t('admin.tournaments.skills')"
           class="w-full"
           display="chip"
+          :showToggleAll="false"
         >
           <template #option="{ option }">
-            {{ $t(option.nameKey) }}
+            <div class="flex items-center gap-3 py-1">
+              <img
+                v-if="option.pictureUrl"
+                :src="option.pictureUrl"
+                :alt="$t(option.nameKey)"
+                class="w-8 h-8 rounded object-cover"
+              />
+              <div v-else class="w-8 h-8 rounded bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
+              <span class="text-st-text">{{ $t(option.nameKey) }}</span>
+            </div>
           </template>
           <template #chip="{ value }">
             {{ $t(skills.find((s) => s.id === value)?.nameKey ?? '') }}
