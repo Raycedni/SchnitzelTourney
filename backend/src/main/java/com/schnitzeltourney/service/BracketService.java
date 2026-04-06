@@ -16,7 +16,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
+import com.schnitzeltourney.dto.StandingsEntry;
+
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -218,6 +220,116 @@ public class BracketService {
         response.setTotalRounds(totalRounds);
         response.setFormat(tournament.getFormat().name());
         response.setMatches(bracketMatchMapper.toResponseList(matches));
+
+        // Populate standings for round robin format
+        if (tournament.getFormat() == TournamentFormat.ROUND_ROBIN) {
+            response.setStandings(calculateStandings(matches, tournament));
+        }
+
         return response;
+    }
+
+    /**
+     * Calculates round robin standings from match results.
+     * Points: 3 per win, 1 per draw, 0 per loss.
+     * Ranking: points desc, head-to-head, score differential desc.
+     */
+    private List<StandingsEntry> calculateStandings(List<BracketMatch> matches, Tournament tournament) {
+        // Gather all participant user IDs
+        Set<Long> participantUserIds = new LinkedHashSet<>();
+        Map<Long, TournamentParticipant> participantMap = new HashMap<>();
+        for (BracketMatch match : matches) {
+            if (match.getParticipant1() != null) {
+                Long uid = match.getParticipant1().getUser().getId();
+                participantUserIds.add(uid);
+                participantMap.put(uid, match.getParticipant1());
+            }
+            if (match.getParticipant2() != null) {
+                Long uid = match.getParticipant2().getUser().getId();
+                participantUserIds.add(uid);
+                participantMap.put(uid, match.getParticipant2());
+            }
+        }
+
+        // Stats: [wins, losses, draws, points, scoreDiff]
+        Map<Long, int[]> stats = new HashMap<>();
+        for (Long uid : participantUserIds) {
+            stats.put(uid, new int[5]);
+        }
+
+        Map<String, Integer> headToHead = new HashMap<>();
+
+        for (BracketMatch match : matches) {
+            if (match.getIsBye() || match.getParticipant1() == null || match.getParticipant2() == null) continue;
+
+            Long p1Id = match.getParticipant1().getUser().getId();
+            Long p2Id = match.getParticipant2().getUser().getId();
+            int p1Score = match.getParticipant1Score() != null ? match.getParticipant1Score() : 0;
+            int p2Score = match.getParticipant2Score() != null ? match.getParticipant2Score() : 0;
+
+            int[] p1Stats = stats.get(p1Id);
+            int[] p2Stats = stats.get(p2Id);
+            if (p1Stats == null || p2Stats == null) continue;
+
+            p1Stats[4] += (p1Score - p2Score);
+            p2Stats[4] += (p2Score - p1Score);
+
+            if (match.getWinner() != null) {
+                Long winnerId = match.getWinner().getUser().getId();
+                if (winnerId.equals(p1Id)) {
+                    p1Stats[0]++; p1Stats[3] += 3;
+                    p2Stats[1]++;
+                    headToHead.put(p1Id + "-" + p2Id, 1);
+                    headToHead.put(p2Id + "-" + p1Id, -1);
+                } else {
+                    p2Stats[0]++; p2Stats[3] += 3;
+                    p1Stats[1]++;
+                    headToHead.put(p2Id + "-" + p1Id, 1);
+                    headToHead.put(p1Id + "-" + p2Id, -1);
+                }
+            } else if (match.getParticipant1Score() != null && match.getParticipant2Score() != null
+                    && match.getParticipant1Score().equals(match.getParticipant2Score())) {
+                p1Stats[2]++; p1Stats[3] += 1;
+                p2Stats[2]++; p2Stats[3] += 1;
+                headToHead.put(p1Id + "-" + p2Id, 0);
+                headToHead.put(p2Id + "-" + p1Id, 0);
+            }
+        }
+
+        // Sort
+        List<Long> ranked = new ArrayList<>(participantUserIds);
+        ranked.sort((a, b) -> {
+            int[] aS = stats.get(a);
+            int[] bS = stats.get(b);
+            int cmp = Integer.compare(bS[3], aS[3]);
+            if (cmp != 0) return cmp;
+            Integer h2h = headToHead.get(a + "-" + b);
+            if (h2h != null && h2h != 0) return h2h < 0 ? 1 : -1;
+            cmp = Integer.compare(bS[4], aS[4]);
+            if (cmp != 0) return cmp;
+            return Long.compare(a, b);
+        });
+
+        // Build entries
+        List<StandingsEntry> entries = new ArrayList<>();
+        for (int i = 0; i < ranked.size(); i++) {
+            Long uid = ranked.get(i);
+            int[] s = stats.get(uid);
+            TournamentParticipant tp = participantMap.get(uid);
+
+            StandingsEntry entry = new StandingsEntry();
+            entry.setParticipantId(tp.getId());
+            entry.setUserName(tp.getUser().getName());
+            entry.setUserPictureUrl(tp.getUser().getPicturePath());
+            entry.setWins(s[0]);
+            entry.setLosses(s[1]);
+            entry.setDraws(s[2]);
+            entry.setPoints(s[3]);
+            entry.setScoreDifferential(s[4]);
+            entry.setRank(i + 1);
+            entries.add(entry);
+        }
+
+        return entries;
     }
 }
