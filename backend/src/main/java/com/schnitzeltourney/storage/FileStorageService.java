@@ -7,8 +7,11 @@ import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Set;
@@ -51,8 +54,10 @@ public class FileStorageService {
         String filename = UUID.randomUUID() + extension;
         Path target = uploadDir.resolve(filename);
 
-        // Resize to max 800x800 preserving aspect ratio
-        Thumbnails.of(file.getInputStream()).size(800, 800).toFile(target.toFile());
+        // Center-crop to square then resize to 800x800
+        BufferedImage original = ImageIO.read(file.getInputStream());
+        BufferedImage squared = centerCropSquare(original);
+        Thumbnails.of(squared).size(800, 800).toFile(target.toFile());
 
         return filename;
     }
@@ -67,6 +72,16 @@ public class FileStorageService {
             throw new FileNotFoundException("File not found: " + filename);
         }
         return resource;
+    }
+
+    private BufferedImage centerCropSquare(BufferedImage img) {
+        int w = img.getWidth();
+        int h = img.getHeight();
+        if (w == h) return img;
+        int size = Math.min(w, h);
+        int x = (w - size) / 2;
+        int y = (h - size) / 2;
+        return img.getSubimage(x, y, size, size);
     }
 
     public void delete(String filename) throws IOException {

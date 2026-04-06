@@ -141,7 +141,7 @@ function onMatchClick(match: BracketMatchResponse) {
             <td class="p-3">
               <div class="flex items-center gap-2">
                 <img
-                  :src="entry.userPictureUrl || '/default-avatar.png'"
+                  :src="entry.userPictureUrl || '/default-avatar.svg'"
                   :alt="entry.userName"
                   class="w-8 h-8 rounded-full object-cover"
                 />
@@ -212,7 +212,7 @@ function onMatchClick(match: BracketMatchResponse) {
           <div class="flex items-center gap-2 flex-1">
             <img
               v-if="match.participant1"
-              :src="match.participant1.userPictureUrl || '/default-avatar.png'"
+              :src="match.participant1.userPictureUrl || '/default-avatar.svg'"
               class="w-6 h-6 rounded-full object-cover"
             />
             <span
@@ -254,7 +254,7 @@ function onMatchClick(match: BracketMatchResponse) {
             </span>
             <img
               v-if="match.participant2"
-              :src="match.participant2.userPictureUrl || '/default-avatar.png'"
+              :src="match.participant2.userPictureUrl || '/default-avatar.svg'"
               class="w-6 h-6 rounded-full object-cover"
             />
           </div>

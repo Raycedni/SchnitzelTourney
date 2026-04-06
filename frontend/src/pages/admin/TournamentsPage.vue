@@ -87,14 +87,10 @@ onMounted(loadTournaments)
       <Column :header="$t('admin.tournaments.picture')">
         <template #body="{ data }">
           <img
-            v-if="data.pictureUrl"
-            :src="data.pictureUrl"
+            :src="data.pictureUrl || '/default-skill.svg'"
             :alt="data.name"
             class="w-10 h-10 rounded-lg object-cover"
           />
-          <div v-else class="w-10 h-10 rounded-lg bg-st-surface flex items-center justify-center text-st-text-dim">
-            --
-          </div>
         </template>
       </Column>
       <Column field="name" :header="$t('admin.tournaments.name')" sortable />

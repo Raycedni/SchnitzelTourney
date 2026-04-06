@@ -59,14 +59,10 @@ onMounted(loadSkills)
       <Column :header="$t('admin.skills.picture')">
         <template #body="{ data }">
           <img
-            v-if="data.pictureUrl"
-            :src="data.pictureUrl"
+            :src="data.pictureUrl || '/default-skill.svg'"
             :alt="$t(data.nameKey)"
             class="w-10 h-10 rounded object-cover"
           />
-          <div v-else class="w-10 h-10 rounded bg-st-surface flex items-center justify-center text-st-text-dim">
-            --
-          </div>
         </template>
       </Column>
       <Column :header="$t('admin.skills.name')" sortable>

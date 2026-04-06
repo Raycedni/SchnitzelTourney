@@ -45,7 +45,29 @@ const SchnitzelTourneyPreset = definePreset(Aura, {
         borderColor: '#333333',
       },
     },
+    chip: {
+      colorScheme: {
+        dark: {
+          root: {
+            background: 'rgba(250, 204, 21, 0.15)',
+            color: '#FACC15',
+          },
+        },
+      },
+    },
     multiselect: {
+      colorScheme: {
+        dark: {
+          root: {
+            background: '#242424',
+            borderColor: '#444444',
+            color: '#F5F5F5',
+          },
+          chip: {
+            borderRadius: '9999px',
+          },
+        },
+      },
       overlay: {
         background: '#1C1C1C',
         borderColor: '#444444',

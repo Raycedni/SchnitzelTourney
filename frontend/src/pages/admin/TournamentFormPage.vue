@@ -51,14 +51,14 @@ const currentPictureUrl = ref<string | null>(null)
 const saving = ref(false)
 const generating = ref(false)
 
-const formatOptions = [
+const formatOptions = computed(() => [
   { label: t('format.singleElimination'), value: 'SINGLE_ELIMINATION' },
   { label: t('format.doubleElimination'), value: 'DOUBLE_ELIMINATION' },
   { label: t('format.consolation'), value: 'CONSOLATION' },
   { label: t('format.roundRobin'), value: 'ROUND_ROBIN' },
   { label: t('format.kingOfTheHill'), value: 'KING_OF_THE_HILL' },
   { label: t('format.stepladder'), value: 'STEPLADDER' },
-]
+])
 
 const seedingOptions = computed(() => [
   { label: t('admin.bracket.seeding.random'), value: 'RANDOM' as const },
@@ -416,17 +416,18 @@ onMounted(async () => {
           <template #option="{ option }">
             <div class="flex items-center gap-3 py-1">
               <img
-                v-if="option.pictureUrl"
-                :src="option.pictureUrl"
+                :src="option.pictureUrl || '/default-skill.svg'"
                 :alt="$t(option.nameKey)"
                 class="w-8 h-8 rounded object-cover"
               />
-              <div v-else class="w-8 h-8 rounded bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
               <span class="text-st-text">{{ $t(option.nameKey) }}</span>
             </div>
           </template>
-          <template #chip="{ value }">
-            {{ $t(skills.find((s) => s.id === value)?.nameKey ?? '') }}
+          <template #chip="{ value, removeCallback }">
+            <div class="p-chip p-multiselect-chip" style="border-radius: 9999px; background: rgba(250, 204, 21, 0.15); color: #FACC15; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.6rem;">
+              <span class="p-chip-label">{{ $t(skills.find((s) => s.id === value)?.nameKey ?? '') }}</span>
+              <span class="pi pi-times-circle p-chip-remove-icon" style="cursor: pointer; font-size: 0.75rem; color: #FACC15;" @click="(removeCallback as any)($event)" />
+            </div>
           </template>
         </MultiSelect>
       </div>
@@ -484,18 +485,16 @@ onMounted(async () => {
       <!-- Seeding Strategy (edit, DRAFT only) -->
       <div v-if="isEdit && tournament?.status === 'DRAFT'">
         <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('admin.bracket.seedingStrategy') }}</label>
-        <div class="flex items-center gap-2">
+        <div
+          v-tooltip="selectedSkillIds.length === 0 ? $t('admin.bracket.seeding.noSkillsTooltip') : undefined"
+          class="inline-flex"
+        >
           <SelectButton
             v-model="seedingStrategy"
             :options="seedingOptions"
             optionLabel="label"
             optionValue="value"
             optionDisabled="disabled"
-          />
-          <span
-            v-if="selectedSkillIds.length === 0"
-            v-tooltip="$t('admin.bracket.seeding.noSkillsTooltip')"
-            class="pi pi-info-circle text-st-text-dim cursor-help"
           />
         </div>
       </div>
@@ -509,11 +508,9 @@ onMounted(async () => {
           class="flex items-center gap-3"
         >
           <img
-            v-if="skills.find(s => s.id === skillId)?.pictureUrl"
-            :src="skills.find(s => s.id === skillId)!.pictureUrl!"
+            :src="skills.find(s => s.id === skillId)?.pictureUrl || '/default-skill.svg'"
             class="w-6 h-6 rounded object-cover"
           />
-          <div v-else class="w-6 h-6 rounded bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
           <span class="text-sm text-st-text min-w-[100px]">
             {{ $t(skills.find(s => s.id === skillId)?.nameKey ?? '') }}
           </span>
@@ -620,7 +617,7 @@ onMounted(async () => {
               :class="{ 'opacity-40': isParticipantAssigned(option.id) }"
             >
               <img
-                :src="option.pictureUrl || '/default-avatar.png'"
+                :src="option.pictureUrl || '/default-avatar.svg'"
                 class="w-8 h-8 rounded-full object-cover ring-1 ring-st-border"
                 :alt="option.name"
               />
@@ -663,7 +660,7 @@ onMounted(async () => {
           />
           <div class="flex flex-col items-center gap-2">
             <img
-              :src="p.userPictureUrl || '/default-avatar.png'"
+              :src="p.userPictureUrl || '/default-avatar.svg'"
               class="w-10 h-10 rounded-full object-cover"
               :alt="p.userName"
             />

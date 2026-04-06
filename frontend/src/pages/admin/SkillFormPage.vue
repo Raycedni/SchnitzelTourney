@@ -13,11 +13,13 @@ import { getSkill, createSkill, updateSkill, getSkillProficiencies, assignSkillP
 import { getLanguages, type LanguageResponse } from '@/api/languages'
 import { getTextConstants } from '@/api/textConstants'
 import { getUsers, type UserResponse } from '@/api/users'
+import { useLocaleStore } from '@/stores/locale'
 
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 const toast = useToast()
+const localeStore = useLocaleStore()
 
 const isEdit = computed(() => !!route.params.id)
 const skillId = computed(() => Number(route.params.id))
@@ -58,6 +60,7 @@ async function onSave() {
       await createSkill(data, selectedFile.value ?? undefined)
       toast.add({ severity: 'success', summary: t('common.created'), life: 2000 })
     }
+    await localeStore.loadLocale(localeStore.currentLocale)
     router.push('/admin/skills')
   } catch (e) {
     toast.add({ severity: 'error', summary: t('common.error'), detail: String(e), life: 3000 })
@@ -186,16 +189,14 @@ onMounted(async () => {
           class="flex items-center gap-3 p-3 bg-st-surface rounded-lg border border-st-border"
         >
           <img
-            v-if="prof.userPictureUrl"
-            :src="prof.userPictureUrl"
+            :src="prof.userPictureUrl || '/default-avatar.svg'"
             :alt="prof.userName"
             class="w-6 h-6 rounded-full object-cover"
           />
-          <div v-else class="w-6 h-6 rounded-full bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
           <span class="text-sm font-medium text-st-text min-w-[100px]">{{ prof.userName }}</span>
           <Slider
             :modelValue="prof.rating"
-            @update:modelValue="(v: number) => updateRating(prof, v)"
+            @update:modelValue="(v) => updateRating(prof, v as number)"
             :min="0"
             :max="100"
             class="flex-1"
@@ -237,12 +238,10 @@ onMounted(async () => {
           <template #option="{ option }">
             <div class="flex items-center gap-2">
               <img
-                v-if="option.pictureUrl"
-                :src="option.pictureUrl"
+                :src="option.pictureUrl || '/default-avatar.svg'"
                 :alt="option.name"
                 class="w-6 h-6 rounded-full object-cover"
               />
-              <div v-else class="w-6 h-6 rounded-full bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
               <span>{{ option.name }}</span>
             </div>
           </template>

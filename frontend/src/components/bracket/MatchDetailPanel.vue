@@ -104,7 +104,7 @@ async function recordDraw() {
       <!-- Participant 1 -->
       <div v-if="match.participant1" class="flex items-center gap-4 p-4 bg-st-surface rounded-lg border border-st-border">
         <img
-          :src="match.participant1.userPictureUrl || '/default-avatar.png'"
+          :src="match.participant1.userPictureUrl || '/default-avatar.svg'"
           :alt="match.participant1.userName"
           class="w-12 h-12 rounded-full object-cover"
         />
@@ -136,7 +136,7 @@ async function recordDraw() {
       <!-- Participant 2 -->
       <div v-if="match.participant2" class="flex items-center gap-4 p-4 bg-st-surface rounded-lg border border-st-border">
         <img
-          :src="match.participant2.userPictureUrl || '/default-avatar.png'"
+          :src="match.participant2.userPictureUrl || '/default-avatar.svg'"
           :alt="match.participant2.userName"
           class="w-12 h-12 rounded-full object-cover"
         />

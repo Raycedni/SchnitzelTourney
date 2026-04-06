@@ -70,14 +70,10 @@ onMounted(loadUsers)
       <Column :header="$t('admin.users.picture')">
         <template #body="{ data }">
           <img
-            v-if="data.pictureUrl"
-            :src="data.pictureUrl"
+            :src="data.pictureUrl || '/default-avatar.svg'"
             :alt="data.name"
             class="w-10 h-10 rounded-full object-cover ring-2 ring-st-border"
           />
-          <div v-else class="w-10 h-10 rounded-full bg-st-surface flex items-center justify-center text-st-text-dim">
-            --
-          </div>
         </template>
       </Column>
       <Column field="name" :header="$t('admin.users.name')" sortable />

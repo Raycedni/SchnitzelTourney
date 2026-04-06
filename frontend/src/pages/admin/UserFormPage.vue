@@ -220,16 +220,14 @@ onMounted(async () => {
           class="flex items-center gap-3 p-3 bg-st-surface rounded-lg border border-st-border"
         >
           <img
-            v-if="getSkillPictureUrl(prof.skillId)"
-            :src="getSkillPictureUrl(prof.skillId)!"
+            :src="getSkillPictureUrl(prof.skillId) || '/default-skill.svg'"
             :alt="$t(prof.skillNameKey)"
             class="w-6 h-6 rounded object-cover"
           />
-          <div v-else class="w-6 h-6 rounded bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
           <span class="text-sm font-medium text-st-text min-w-[100px]">{{ $t(prof.skillNameKey) }}</span>
           <Slider
             :modelValue="prof.rating"
-            @update:modelValue="(v: number) => updateRating(prof, v)"
+            @update:modelValue="(v) => updateRating(prof, v as number)"
             :min="0"
             :max="100"
             class="flex-1"
@@ -270,12 +268,10 @@ onMounted(async () => {
           <template #option="{ option }">
             <div class="flex items-center gap-2">
               <img
-                v-if="option.pictureUrl"
-                :src="option.pictureUrl"
+                :src="option.pictureUrl || '/default-skill.svg'"
                 :alt="$t(option.nameKey)"
                 class="w-6 h-6 rounded object-cover"
               />
-              <div v-else class="w-6 h-6 rounded bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
               <span>{{ $t(option.nameKey) }}</span>
             </div>
           </template>
