@@ -64,13 +64,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tournament Formats (OOP Strategy Pattern)
 
-- [ ] **FMT-01**: OOP Strategy Pattern interface for tournament formats (common interface for matchup generation, advancement, termination)
+- [x] **FMT-01**: OOP Strategy Pattern interface for tournament formats (common interface for matchup generation, advancement, termination)
 - [ ] **FMT-02**: Double elimination format (Winners + Losers bracket, Grand Final with bracket reset option)
 - [ ] **FMT-03**: Consolation bracket format (losers from single elim play for 3rd place)
 - [ ] **FMT-04**: Round robin format (everyone plays everyone, rankings by points)
 - [ ] **FMT-05**: King of the Hill format (champion defends against sequential challengers)
 - [ ] **FMT-06**: Stepladder format (lowest seeds play first, winner climbs to face next seed)
-- [ ] **FMT-07**: Admin can select tournament format before bracket generation
+- [x] **FMT-07**: Admin can select tournament format before bracket generation
 - [ ] **FMT-08**: Visual display adapts to each format type (bracket tree, standings table, etc.)
 
 ### Seeding Strategies
@@ -187,13 +187,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
-| FMT-01 | Phase 5 | Pending |
+| FMT-01 | Phase 5 | Complete |
 | FMT-02 | Phase 5 | Pending |
 | FMT-03 | Phase 5 | Pending |
 | FMT-04 | Phase 5 | Pending |
 | FMT-05 | Phase 5 | Pending |
 | FMT-06 | Phase 5 | Pending |
-| FMT-07 | Phase 5 | Pending |
+| FMT-07 | Phase 5 | Complete |
 | FMT-08 | Phase 5 | Pending |
 
 **Coverage:**

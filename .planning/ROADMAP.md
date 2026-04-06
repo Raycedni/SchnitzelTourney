@@ -106,7 +106,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 05-01-PLAN.md -- Backend data layer: Flyway migrations (V12-V13), enums (TournamentFormat, BracketSide), entity modifications, DTO/mapper extensions, FormatStrategy interface + factory, SingleEliminationFormat extraction, service refactoring
+- [x] 05-01-PLAN.md -- Backend data layer: Flyway migrations (V12-V13), enums (TournamentFormat, BracketSide), entity modifications, DTO/mapper extensions, FormatStrategy interface + factory, SingleEliminationFormat extraction, service refactoring
 - [ ] 05-02-PLAN.md -- Backend format strategies: Consolation, KotH, Stepladder (simple) + Double Elimination, Round Robin (complex) with BracketService standings
 - [ ] 05-03-PLAN.md -- Frontend API types, format selector on TournamentFormPage, MatchDetailPanel draw support
 - [ ] 05-04-PLAN.md -- Frontend visualization components: DoubleElimBracket, ConsolationBracket, RoundRobinDisplay, LinearBracket + BracketViewPage format routing
@@ -122,4 +122,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 2. Entity Management & i18n | 0/5 | Gap closure planned | - |
 | 3. Tournaments & Participants | 0/3 | Gap closure planned | - |
 | 4. Brackets, Seeding & Records | 1/4 | In Progress|  |
-| 5. Additional Tournament Formats | 0/4 | Planning complete | - |
+| 5. Additional Tournament Formats | 1/4 | In Progress|  |
