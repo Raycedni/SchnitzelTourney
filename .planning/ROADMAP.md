@@ -107,7 +107,7 @@ Plans:
 
 Plans:
 - [x] 05-01-PLAN.md -- Backend data layer: Flyway migrations (V12-V13), enums (TournamentFormat, BracketSide), entity modifications, DTO/mapper extensions, FormatStrategy interface + factory, SingleEliminationFormat extraction, service refactoring
-- [ ] 05-02-PLAN.md -- Backend format strategies: Consolation, KotH, Stepladder (simple) + Double Elimination, Round Robin (complex) with BracketService standings
+- [x] 05-02-PLAN.md -- Backend format strategies: Consolation, KotH, Stepladder (simple) + Double Elimination, Round Robin (complex) with BracketService standings
 - [ ] 05-03-PLAN.md -- Frontend API types, format selector on TournamentFormPage, MatchDetailPanel draw support
 - [ ] 05-04-PLAN.md -- Frontend visualization components: DoubleElimBracket, ConsolationBracket, RoundRobinDisplay, LinearBracket + BracketViewPage format routing
 
