@@ -529,3 +529,42 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #444444;
 }
+
+/* ===== Mobile Tap Target Sizes ===== */
+/* WCAG 2.5.8: minimum 44x44px tap targets on mobile */
+@media (max-width: 768px) {
+  /* All buttons — PrimeVue 4 unstyled mode renders plain <button> elements */
+  button,
+  .p-button,
+  [role="button"] {
+    min-height: 44px !important;
+    padding-top: 0.625rem !important;
+    padding-bottom: 0.625rem !important;
+  }
+
+  /* Icon-only buttons (edit/delete in tables) */
+  button:has(> i:only-child),
+  button:has(> span.pi:only-child),
+  button:has(> svg:only-child) {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Paginator buttons */
+  .p-paginator button,
+  [data-pc-section="pages"] button,
+  [data-pc-section="previouspagebutton"],
+  [data-pc-section="nextpagebutton"] {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .p-selectbutton .p-togglebutton,
+  [data-pc-name="togglebutton"] {
+    min-height: 44px !important;
+    padding: 0.625rem 0.75rem !important;
+  }
+}
