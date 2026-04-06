@@ -7,6 +7,10 @@ import { useConfirm } from 'primevue/useconfirm'
 import Button from 'primevue/button'
 import ConfirmDialog from 'primevue/confirmdialog'
 import BracketSvg from '@/components/bracket/BracketSvg.vue'
+import DoubleElimBracket from '@/components/bracket/DoubleElimBracket.vue'
+import ConsolationBracket from '@/components/bracket/ConsolationBracket.vue'
+import RoundRobinDisplay from '@/components/bracket/RoundRobinDisplay.vue'
+import LinearBracket from '@/components/bracket/LinearBracket.vue'
 import MatchDetailPanel from '@/components/bracket/MatchDetailPanel.vue'
 import {
   getTournament,
@@ -33,6 +37,17 @@ const matchPanelVisible = ref(false)
 const showCelebration = ref(false)
 const winnerName = ref('')
 const loading = ref(true)
+
+const bracketComponent = computed(() => {
+  switch (bracket.value?.format) {
+    case 'DOUBLE_ELIMINATION': return DoubleElimBracket
+    case 'CONSOLATION': return ConsolationBracket
+    case 'ROUND_ROBIN': return RoundRobinDisplay
+    case 'KING_OF_THE_HILL':
+    case 'STEPLADDER': return LinearBracket
+    default: return BracketSvg
+  }
+})
 
 const allMatchesResolved = computed(() => {
   if (!bracket.value) return false
@@ -178,9 +193,11 @@ onMounted(async () => {
         class="overflow-auto border border-st-border rounded-lg bg-st-card"
         style="touch-action: pan-x pan-y pinch-zoom;"
       >
-        <BracketSvg
+        <component
+          :is="bracketComponent"
           :bracket="bracket"
           :tournament="tournament"
+          :format-type="bracket?.format"
           @select-match="openMatchDetail"
         />
       </div>
