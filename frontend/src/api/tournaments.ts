@@ -1,3 +1,8 @@
+export interface TournamentSkillWeight {
+  skillId: number
+  weight: number
+}
+
 export interface TournamentResponse {
   id: number
   name: string
@@ -9,6 +14,7 @@ export interface TournamentResponse {
   format: string
   bracketResetEnabled: boolean
   skillIds: number[]
+  skillWeights?: TournamentSkillWeight[]
   participants: TournamentParticipantResponse[]
   participantCount: number
   skillCount: number
@@ -90,7 +96,7 @@ export async function getTournament(id: number): Promise<TournamentResponse> {
 }
 
 export async function createTournament(
-  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string; format?: string; bracketResetEnabled?: boolean },
+  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string; format?: string; bracketResetEnabled?: boolean; skillWeights?: TournamentSkillWeight[] },
   picture?: File
 ): Promise<TournamentResponse> {
   const formData = new FormData()
@@ -103,7 +109,7 @@ export async function createTournament(
 
 export async function updateTournament(
   id: number,
-  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string; format?: string; bracketResetEnabled?: boolean },
+  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string; format?: string; bracketResetEnabled?: boolean; skillWeights?: TournamentSkillWeight[] },
   picture?: File
 ): Promise<TournamentResponse> {
   const formData = new FormData()

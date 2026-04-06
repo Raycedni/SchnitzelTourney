@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'primevue/usetoast'
@@ -13,6 +13,7 @@ import SelectButton from 'primevue/selectbutton'
 import AutoComplete, { type AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import Dialog from 'primevue/dialog'
 import Tooltip from 'primevue/tooltip'
+import InputNumber from 'primevue/inputnumber'
 import {
   getTournament,
   createTournament,
@@ -25,6 +26,7 @@ import {
   type TournamentResponse,
   type TournamentParticipantResponse,
   type UserSearchResult,
+  type TournamentSkillWeight,
 } from '@/api/tournaments'
 import { getSkills, type SkillResponse } from '@/api/skills'
 import { createUser } from '@/api/users'
@@ -88,6 +90,60 @@ const newUserName = ref('')
 const newUserFile = ref<File | null>(null)
 const creating = ref(false)
 
+// Skill weights state
+const skillWeights = ref<Map<number, number>>(new Map())
+
+const showSkillWeights = computed(() => {
+  return selectedSkillIds.value.length > 1 && seedingStrategy.value === 'SKILL_BASED'
+})
+
+const skillWeightTotal = computed(() => {
+  let total = 0
+  for (const w of skillWeights.value.values()) {
+    total += w
+  }
+  return total
+})
+
+function distributeWeightsEqually(skillIds: number[]) {
+  const count = skillIds.length
+  if (count === 0) return
+  const base = Math.floor(100 / count)
+  const remainder = 100 - base * count
+  const newWeights = new Map<number, number>()
+  skillIds.forEach((id, idx) => {
+    newWeights.set(id, base + (idx < remainder ? 1 : 0))
+  })
+  skillWeights.value = newWeights
+}
+
+function updateSkillWeight(skillId: number, weight: number | null) {
+  if (weight === null) return
+  const newMap = new Map(skillWeights.value)
+  newMap.set(skillId, weight)
+  skillWeights.value = newMap
+}
+
+// Watch selectedSkillIds to sync weights
+watch(selectedSkillIds, (newIds) => {
+  if (newIds.length <= 1) {
+    skillWeights.value = new Map()
+    return
+  }
+  const currentWeights = skillWeights.value
+  // If no weights exist yet, auto-distribute
+  if (currentWeights.size === 0) {
+    distributeWeightsEqually(newIds)
+    return
+  }
+  // Sync: remove deselected, add new with 0
+  const newMap = new Map<number, number>()
+  for (const id of newIds) {
+    newMap.set(id, currentWeights.get(id) ?? 0)
+  }
+  skillWeights.value = newMap
+}, { deep: true })
+
 // Duplicate dialog
 const showDuplicateDialog = ref(false)
 const duplicateUser = ref<UserSearchResult | null>(null)
@@ -136,8 +192,19 @@ async function onSave() {
     toast.add({ severity: 'warn', summary: t('common.error'), detail: t('admin.tournaments.nameRequired'), life: 3000 })
     return
   }
+
+  // Validate skill weights if applicable
+  if (showSkillWeights.value && skillWeightTotal.value !== 100) {
+    toast.add({ severity: 'error', summary: t('common.error'), detail: t('admin.tournaments.weightMustBe100'), life: 3000 })
+    return
+  }
+
   saving.value = true
   try {
+    const weightsArray: TournamentSkillWeight[] | undefined = showSkillWeights.value
+      ? Array.from(skillWeights.value.entries()).map(([skillId, weight]) => ({ skillId, weight }))
+      : undefined
+
     const data = {
       name: name.value.trim(),
       skillIds: selectedSkillIds.value,
@@ -145,6 +212,7 @@ async function onSave() {
       completionMode: completionMode.value,
       format: selectedFormat.value,
       bracketResetEnabled: bracketResetEnabled.value,
+      skillWeights: weightsArray,
     }
     if (isEdit.value) {
       await updateTournament(tournamentId.value, data, selectedFile.value ?? undefined)
@@ -285,6 +353,17 @@ onMounted(async () => {
       bracketResetEnabled.value = data.bracketResetEnabled ?? false
       currentPictureUrl.value = data.pictureUrl
       participants.value = data.participants ?? []
+
+      // Load skill weights
+      if (data.skillWeights && data.skillWeights.length > 0) {
+        const weightMap = new Map<number, number>()
+        for (const sw of data.skillWeights) {
+          weightMap.set(sw.skillId, sw.weight)
+        }
+        skillWeights.value = weightMap
+      } else if (selectedSkillIds.value.length > 1 && seedingStrategy.value === 'SKILL_BASED') {
+        distributeWeightsEqually(selectedSkillIds.value)
+      }
     }
   } catch (e) {
     toast.add({ severity: 'error', summary: t('common.error'), detail: String(e), life: 3000 })
@@ -418,6 +497,47 @@ onMounted(async () => {
             v-tooltip="$t('admin.bracket.seeding.noSkillsTooltip')"
             class="pi pi-info-circle text-st-text-dim cursor-help"
           />
+        </div>
+      </div>
+
+      <!-- Skill Weights (edit, DRAFT, SKILL_BASED, 2+ skills) -->
+      <div v-if="isEdit && tournament?.status === 'DRAFT' && showSkillWeights" class="border border-st-border rounded-lg p-4 space-y-3 bg-st-card">
+        <h3 class="font-semibold text-sm text-st-text">{{ $t('admin.tournaments.skillWeights') }}</h3>
+        <div
+          v-for="skillId in selectedSkillIds"
+          :key="skillId"
+          class="flex items-center gap-3"
+        >
+          <img
+            v-if="skills.find(s => s.id === skillId)?.pictureUrl"
+            :src="skills.find(s => s.id === skillId)!.pictureUrl!"
+            class="w-6 h-6 rounded object-cover"
+          />
+          <div v-else class="w-6 h-6 rounded bg-st-surface flex items-center justify-center text-st-text-dim text-xs">--</div>
+          <span class="text-sm text-st-text min-w-[100px]">
+            {{ $t(skills.find(s => s.id === skillId)?.nameKey ?? '') }}
+          </span>
+          <InputNumber
+            :modelValue="skillWeights.get(skillId) ?? 0"
+            @update:modelValue="(v: number | null) => updateSkillWeight(skillId, v)"
+            :min="1"
+            :max="100"
+            suffix="%"
+            class="w-28"
+            inputClass="w-full text-center"
+          />
+        </div>
+        <div class="flex items-center gap-2 pt-2 border-t border-st-border">
+          <span class="text-sm font-medium text-st-text-muted">{{ $t('admin.tournaments.weightTotal') }}:</span>
+          <span
+            class="text-sm font-bold"
+            :class="skillWeightTotal === 100 ? 'text-green-400' : 'text-red-400'"
+          >
+            {{ skillWeightTotal }}%
+          </span>
+          <span v-if="skillWeightTotal !== 100" class="text-xs text-red-400">
+            {{ $t('admin.tournaments.weightMustBe100') }}
+          </span>
         </div>
       </div>
 
