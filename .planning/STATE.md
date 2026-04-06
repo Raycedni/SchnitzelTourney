@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-04-05)
 Phase: 05
 Plan: Not started
 Status: Ready to execute
-Last activity: 2026-04-06
+Last activity: 2026-04-06 - Completed quick task 260406-iaq: Fix tournament participant duplicate assignment and self-match bug
 
 Progress: [██░░░░░░░░] 25%
 
@@ -112,6 +112,13 @@ None yet.
 
 - Phase 4 (Brackets): BYE placement algorithm and bracket visualization are highest-complexity items -- will need research during planning
 - Phase 2 (i18n): Translation API contract shape needs design during planning
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260406-gdr | Skill assignment management & tournament skill weighting | 2026-04-06 | 1815c45 | [260406-gdr-skill-assignment-needs-work-the-user-cur](./quick/260406-gdr-skill-assignment-needs-work-the-user-cur/) |
+| 260406-iaq | Fix tournament participant duplicate assignment and self-match bug | 2026-04-06 | 6ce88c0 | [260406-iaq-fix-tournament-participant-duplicate-ass](./quick/260406-iaq-fix-tournament-participant-duplicate-ass/) |
 
 ## Session Continuity
 
