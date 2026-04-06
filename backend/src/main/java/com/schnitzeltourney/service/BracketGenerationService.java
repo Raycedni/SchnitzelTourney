@@ -10,7 +10,9 @@ import com.schnitzeltourney.seeding.SeedingStrategyFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -29,14 +31,23 @@ public class BracketGenerationService {
      * @return the list of all saved bracket matches
      */
     public List<BracketMatch> generateBracket(Tournament tournament, List<TournamentParticipant> participants) {
-        if (participants.size() < 2) {
+        // Defensive dedup by user ID to guard against legacy duplicates
+        List<TournamentParticipant> dedupedParticipants = new ArrayList<>(
+                participants.stream()
+                        .collect(Collectors.toMap(
+                                p -> p.getUser().getId(),
+                                p -> p,
+                                (first, second) -> first))
+                        .values());
+
+        if (dedupedParticipants.size() < 2) {
             throw new IllegalArgumentException("At least 2 participants are required to generate a bracket");
         }
 
         // Apply seeding strategy
         List<TournamentParticipant> seeded = seedingStrategyFactory
                 .getStrategy(tournament.getSeedingStrategy())
-                .seed(participants, tournament);
+                .seed(dedupedParticipants, tournament);
 
         // Resolve format strategy and generate matches
         FormatStrategy formatStrategy = formatStrategyFactory.getStrategy(tournament.getFormat());

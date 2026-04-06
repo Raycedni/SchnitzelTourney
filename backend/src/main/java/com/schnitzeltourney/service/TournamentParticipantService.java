@@ -47,6 +47,10 @@ public class TournamentParticipantService {
                     "Cannot modify participants after tournament is active");
         }
 
+        if (participantRepository.existsByTournamentIdAndUserId(tournamentId, userId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "User is already a participant in this tournament");
+        }
+
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
