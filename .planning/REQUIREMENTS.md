@@ -71,7 +71,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **FMT-05**: King of the Hill format (champion defends against sequential challengers)
 - [x] **FMT-06**: Stepladder format (lowest seeds play first, winner climbs to face next seed)
 - [x] **FMT-07**: Admin can select tournament format before bracket generation
-- [ ] **FMT-08**: Visual display adapts to each format type (bracket tree, standings table, etc.)
+- [x] **FMT-08**: Visual display adapts to each format type (bracket tree, standings table, etc.)
 
 ### Seeding Strategies
 
@@ -194,7 +194,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FMT-05 | Phase 5 | Complete |
 | FMT-06 | Phase 5 | Complete |
 | FMT-07 | Phase 5 | Complete |
-| FMT-08 | Phase 5 | Pending |
+| FMT-08 | Phase 5 | Complete |
 
 **Coverage:**
 - v1 requirements: 53 total

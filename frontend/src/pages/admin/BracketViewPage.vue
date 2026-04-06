@@ -48,7 +48,7 @@ const showCompleteButton = computed(() =>
 )
 
 function openMatchDetail(match: BracketMatchResponse) {
-  if (match.participant1 && match.participant2 && !match.winner && !match.isBye) {
+  if (match.participant1 && match.participant2 && !match.isBye && (!match.winner || match.isDraw)) {
     selectedMatch.value = match
     matchPanelVisible.value = true
   }
@@ -190,6 +190,7 @@ onMounted(async () => {
         v-model:visible="matchPanelVisible"
         :match="selectedMatch"
         :tournament-id="tournament.id"
+        :format="bracket?.format"
         @result-recorded="onResultRecorded"
       />
 
