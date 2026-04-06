@@ -47,6 +47,17 @@ body {
 /* ===== PrimeVue Theme Refinements ===== */
 /* These are on top of the Aura dark preset — only what the preset doesn't cover */
 
+/* All buttons: rounded corners and generous padding */
+.p-button {
+  border-radius: 0.5rem !important;
+  padding: 0.625rem 1.25rem !important;
+  font-weight: 600;
+}
+
+.p-button-icon-only {
+  padding: 0.625rem !important;
+}
+
 /* Primary button: gold gradient instead of flat gold */
 .p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-secondary):not(.p-button-success):not(.p-button-info):not(.p-button-warn):not(.p-button-danger) {
   background: linear-gradient(135deg, #FACC15, #F97316) !important;
@@ -61,13 +72,32 @@ body {
   box-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
 }
 
-/* DataTable: gold header text, striped rows */
+/* DataTable: dark rows, gold header text */
 .p-datatable .p-datatable-thead > tr > th {
+  background: #141414 !important;
   color: #FACC15 !important;
+  border-color: #333333 !important;
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  background: #1C1C1C !important;
+  color: #F5F5F5 !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:nth-child(even) {
+  background: #1A1A1A !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: #242424 !important;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  border-color: #2A2A2A !important;
 }
 
 /* SelectButton highlight: gold gradient */
@@ -136,13 +166,23 @@ body {
 
 /* ===== Layout & Spacing ===== */
 
-/* Tables: full width */
+/* Tables: full width with generous padding */
 .p-datatable {
   width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
 }
 
 .p-datatable table {
   width: 100% !important;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  padding: 1rem 1.25rem !important;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.875rem 1.25rem !important;
 }
 
 /* Actions column: compact */

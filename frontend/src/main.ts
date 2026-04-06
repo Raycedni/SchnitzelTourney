@@ -13,6 +13,70 @@ import 'primeicons/primeicons.css'
 import './style.css'
 
 const SchnitzelTourneyPreset = definePreset(Aura, {
+  primitive: {
+    borderRadius: {
+      none: '0',
+      xs: '4px',
+      sm: '6px',
+      md: '8px',
+      lg: '10px',
+      xl: '14px',
+    },
+  },
+  components: {
+    datatable: {
+      colorScheme: {
+        dark: {
+          root: {
+            borderColor: '#333333',
+          },
+          row: {
+            background: '#1C1C1C',
+            hoverBackground: '#242424',
+            stripedBackground: '#1A1A1A',
+          },
+          bodyCell: {
+            borderColor: '#2A2A2A',
+          },
+        },
+      },
+      headerCell: {
+        background: '#141414',
+        borderColor: '#333333',
+      },
+    },
+    multiselect: {
+      overlay: {
+        background: '#1C1C1C',
+        borderColor: '#444444',
+        shadow: '0 10px 40px rgba(0, 0, 0, 0.6)',
+      },
+    },
+    select: {
+      overlay: {
+        background: '#1C1C1C',
+        borderColor: '#444444',
+        shadow: '0 10px 40px rgba(0, 0, 0, 0.6)',
+      },
+    },
+    autocomplete: {
+      overlay: {
+        background: '#1C1C1C',
+        borderColor: '#444444',
+        shadow: '0 10px 40px rgba(0, 0, 0, 0.6)',
+      },
+    },
+    dialog: {
+      colorScheme: {
+        dark: {
+          root: {
+            background: '#1C1C1C',
+            borderColor: '#333333',
+          },
+        },
+      },
+    },
+  },
   semantic: {
     primary: {
       50: '{yellow.50}',
@@ -30,18 +94,18 @@ const SchnitzelTourneyPreset = definePreset(Aura, {
     colorScheme: {
       dark: {
         surface: {
-          0: '#ffffff',
-          50: '#FAFAFA',
-          100: '#F5F5F5',
-          200: '#E5E5E5',
-          300: '#D4D4D4',
-          400: '#A3A3A3',
+          0: '#0A0A0A',
+          50: '#141414',
+          100: '#1C1C1C',
+          200: '#242424',
+          300: '#333333',
+          400: '#525252',
           500: '#737373',
-          600: '#525252',
-          700: '#444444',
-          800: '#333333',
-          900: '#242424',
-          950: '#141414',
+          600: '#A3A3A3',
+          700: '#D4D4D4',
+          800: '#E5E5E5',
+          900: '#F5F5F5',
+          950: '#FAFAFA',
         },
         primary: {
           color: '{yellow.400}',
