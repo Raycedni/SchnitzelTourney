@@ -15,7 +15,7 @@ public interface BracketMatchMapper {
     @Mapping(source = "bracketSide", target = "bracketSide")
     @Mapping(source = "loserNextMatch.id", target = "loserNextMatchId")
     @Mapping(source = "loserNextMatchSlot", target = "loserNextMatchSlot")
-    @Mapping(target = "isDraw", expression = "java(entity.getWinner() == null && entity.getParticipant1Score() != null && entity.getParticipant2Score() != null && entity.getParticipant1Score().equals(entity.getParticipant2Score()))")
+    @Mapping(target = "draw", expression = "java(entity.getWinner() == null && entity.getParticipant1Score() != null && entity.getParticipant2Score() != null && entity.getParticipant1Score().equals(entity.getParticipant2Score()))")
     BracketMatchResponse toResponse(BracketMatch entity);
 
     List<BracketMatchResponse> toResponseList(List<BracketMatch> entities);
