@@ -7,6 +7,8 @@ import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
 import FileUpload, { type FileUploadSelectEvent } from 'primevue/fileupload'
 import MultiSelect from 'primevue/multiselect'
+import Select from 'primevue/select'
+import Checkbox from 'primevue/checkbox'
 import SelectButton from 'primevue/selectbutton'
 import AutoComplete, { type AutoCompleteCompleteEvent } from 'primevue/autocomplete'
 import Dialog from 'primevue/dialog'
@@ -40,10 +42,21 @@ const name = ref('')
 const selectedSkillIds = ref<number[]>([])
 const seedingStrategy = ref<'RANDOM' | 'SKILL_BASED' | 'STREAK_BASED'>('RANDOM')
 const completionMode = ref<'AUTO_COMPLETE' | 'MANUAL'>('AUTO_COMPLETE')
+const selectedFormat = ref('SINGLE_ELIMINATION')
+const bracketResetEnabled = ref(false)
 const selectedFile = ref<File | null>(null)
 const currentPictureUrl = ref<string | null>(null)
 const saving = ref(false)
 const generating = ref(false)
+
+const formatOptions = [
+  { label: t('format.singleElimination'), value: 'SINGLE_ELIMINATION' },
+  { label: t('format.doubleElimination'), value: 'DOUBLE_ELIMINATION' },
+  { label: t('format.consolation'), value: 'CONSOLATION' },
+  { label: t('format.roundRobin'), value: 'ROUND_ROBIN' },
+  { label: t('format.kingOfTheHill'), value: 'KING_OF_THE_HILL' },
+  { label: t('format.stepladder'), value: 'STEPLADDER' },
+]
 
 const seedingOptions = computed(() => [
   { label: t('admin.bracket.seeding.random'), value: 'RANDOM' as const },
@@ -130,6 +143,8 @@ async function onSave() {
       skillIds: selectedSkillIds.value,
       seedingStrategy: seedingStrategy.value,
       completionMode: completionMode.value,
+      format: selectedFormat.value,
+      bracketResetEnabled: bracketResetEnabled.value,
     }
     if (isEdit.value) {
       await updateTournament(tournamentId.value, data, selectedFile.value ?? undefined)
@@ -266,6 +281,8 @@ onMounted(async () => {
       selectedSkillIds.value = [...data.skillIds]
       seedingStrategy.value = data.seedingStrategy ?? 'RANDOM'
       completionMode.value = data.completionMode ?? 'AUTO_COMPLETE'
+      selectedFormat.value = data.format ?? 'SINGLE_ELIMINATION'
+      bracketResetEnabled.value = data.bracketResetEnabled ?? false
       currentPictureUrl.value = data.pictureUrl
       participants.value = data.participants ?? []
     }
@@ -352,6 +369,27 @@ onMounted(async () => {
             />
           </div>
         </div>
+      </div>
+
+      <!-- Format selector (edit, DRAFT only) -->
+      <div v-if="isEdit && tournament?.status === 'DRAFT'">
+        <label class="block text-sm font-medium mb-1 text-st-text-muted">{{ $t('format.label') }}</label>
+        <Select
+          v-model="selectedFormat"
+          :options="formatOptions"
+          optionLabel="label"
+          optionValue="value"
+          class="w-full"
+        />
+      </div>
+
+      <!-- Format-specific settings: bracket reset for Double Elimination -->
+      <div v-if="isEdit && tournament?.status === 'DRAFT' && selectedFormat === 'DOUBLE_ELIMINATION'" class="p-3 bg-surface-50 dark:bg-st-surface rounded-lg border border-st-border">
+        <div class="flex items-center gap-2">
+          <Checkbox v-model="bracketResetEnabled" :binary="true" inputId="bracketReset" />
+          <label for="bracketReset" class="text-sm font-medium text-st-text">{{ $t('format.bracketReset') }}</label>
+        </div>
+        <p class="text-xs text-st-text-dim mt-1">{{ $t('format.bracketResetHint') }}</p>
       </div>
 
       <!-- Seeding Strategy (edit, DRAFT only) -->

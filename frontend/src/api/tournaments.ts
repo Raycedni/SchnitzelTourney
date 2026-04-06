@@ -6,6 +6,8 @@ export interface TournamentResponse {
   status: 'DRAFT' | 'ACTIVE' | 'COMPLETE'
   seedingStrategy: 'RANDOM' | 'SKILL_BASED' | 'STREAK_BASED'
   completionMode: 'AUTO_COMPLETE' | 'MANUAL'
+  format: string
+  bracketResetEnabled: boolean
   skillIds: number[]
   participants: TournamentParticipantResponse[]
   participantCount: number
@@ -31,14 +33,32 @@ export interface BracketMatchResponse {
   participant1Score: number | null
   participant2Score: number | null
   isBye: boolean
+  isDraw: boolean
+  bracketSide: string
   nextMatchId: number | null
   nextMatchSlot: number | null
+  loserNextMatchId: number | null
+  loserNextMatchSlot: number | null
+}
+
+export interface StandingsEntry {
+  participantId: number
+  userName: string
+  userPictureUrl: string | null
+  wins: number
+  losses: number
+  draws: number
+  points: number
+  scoreDifferential: number
+  rank: number
 }
 
 export interface BracketResponse {
   tournamentId: number
   totalRounds: number
+  format: string
   matches: BracketMatchResponse[]
+  standings: StandingsEntry[] | null
 }
 
 export interface TournamentParticipantResponse {
@@ -70,7 +90,7 @@ export async function getTournament(id: number): Promise<TournamentResponse> {
 }
 
 export async function createTournament(
-  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string },
+  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string; format?: string; bracketResetEnabled?: boolean },
   picture?: File
 ): Promise<TournamentResponse> {
   const formData = new FormData()
@@ -83,7 +103,7 @@ export async function createTournament(
 
 export async function updateTournament(
   id: number,
-  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string },
+  data: { name: string; skillIds: number[]; seedingStrategy?: string; completionMode?: string; format?: string; bracketResetEnabled?: boolean },
   picture?: File
 ): Promise<TournamentResponse> {
   const formData = new FormData()
@@ -159,7 +179,7 @@ export async function deleteBracket(tournamentId: number): Promise<void> {
 export async function recordMatchResult(
   tournamentId: number,
   matchId: number,
-  data: { winnerId: number; participant1Score?: number; participant2Score?: number }
+  data: { winnerId?: number | null; participant1Score?: number; participant2Score?: number }
 ): Promise<BracketMatchResponse> {
   const res = await fetch(`/api/tournaments/${tournamentId}/matches/${matchId}`, {
     method: 'PATCH',
